@@ -1,6 +1,6 @@
 """
 Kotak Neo - First-3-Candle VWAP Reversal Strategy, Bullish + Bearish (Alert
-Only, TRUE REALTIME)
+Only, TRUE REALTIME) + FVG Alert
 ------------------------------------------------------------------------------
 Built on the CURRENT, actively-maintained SDK: `kotakneoapi` (PyPI), i.e.
 github.com/Kotak-Neo/kotak-neo-python.
@@ -43,8 +43,7 @@ evaluated).
 PRE-FILTER (9:28 AM): candle 3 is still forming at 9:28, so at PRE_FILTER_TIME
 the script takes every symbol that has already passed candles 1 and 2 and
 checks the candle-3 rules against the in-progress candle (open, latest price,
-volume so far, latest VWAP). Matches are printed once under a "Pre-filter"
-heading, in the same Bullish / Bearish layout, and appended to pre_filter.log.
+volume so far, latest VWAP). Matches are appended to pre_filter.log.
 Because candle 3 isn't finished, this is an early heads-up: a stock can pass at
 9:28 and fail at 9:30 (or the reverse); the final 9:31 summary is authoritative.
 
@@ -60,13 +59,23 @@ console ONCE as two grouped lines, e.g.:
 
 (-EQ is stripped from every symbol.)
 
+FVG ALERT (from 9:30 AM): ported from the LuxAlgo "Fair Value Gap" indicator.
+Runs ONLY on the symbols printed in the Bullish / Bearish lists above, on
+CLOSED 5-minute candles (alert fires after the candle closes):
+    bull FVG: low > high[2] and close[1] > high[2]
+              and (low - high[2]) / high[2] > threshold
+    bear FVG: high < low[2] and close[1] < low[2]
+              and (low[2] - high) / high > threshold
+The first candle that can trigger is the one starting at FVG_START_TIME
+(9:30), so the earliest alert is when the 9:35 candle closes.
+
 You are expected to start this script manually at/just before 9:15 AM so the
 first tick received begins the first candle. No scheduling is built in.
 
-NO ORDERS ARE PLACED. Only the final Bullish/Bearish summary is printed to the
-console (plus the TOTP/MPIN prompts at login). The same summary is appended to
-alerts.log; everything else (candle pass/fail, raw first tick, warnings) goes
-quietly to debug.log.
+NO ORDERS ARE PLACED. Only the final Bullish/Bearish summary and FVG alerts are
+printed to the console (plus the TOTP/MPIN prompts at login). These are also
+appended to alerts.log; everything else (candle pass/fail, raw first tick,
+warnings) goes quietly to debug.log.
 
 NOTE ON TICK FIELDS: confirmed field names from a real tick (same as the
 reference script) - `trading_symbol`, `instrument_token`, `last_traded_price`,
@@ -107,6 +116,12 @@ PRE_FILTER_LOG_FILE = "./pre_filter.log"
 ALERT_LOG_FILE = "./alerts.log"
 DEBUG_LOG_FILE = "./debug.log"   # candle pass/fail details, warnings, raw first ticks (never printed)
 VERBOSE = True                   # write per-candle pass/fail details to debug.log
+
+# FVG alert settings (match the LuxAlgo indicator inputs)
+FVG_START_TIME = dtime(9, 30)    # only candles that START at/after this time are checked (first alert at 9:35 close)
+FVG_THRESHOLD_PCT = 0.0          # LuxAlgo "Threshold %"
+FVG_AUTO = False                 # LuxAlgo "Auto" threshold
+FVG_ONLY_MATCHING_DIRECTION = False   # True = bullish-list stocks alert only on bullish FVG, bearish-list only on bearish FVG
 
 
 # ─────────────────────────────────────────────
@@ -398,6 +413,91 @@ class PreFilter:
 
 
 # ─────────────────────────────────────────────
+# FVG alert (logic ported from LuxAlgo "Fair Value Gap")
+# Runs only on symbols that passed the first strategy, on closed 5-min candles.
+#   bull FVG: low > high[2] and close[1] > high[2] and (low - high[2]) / high[2] > threshold
+#   bear FVG: high < low[2] and close[1] < low[2] and (low[2] - high) / high > threshold
+# ─────────────────────────────────────────────
+class FVGAlerter:
+    def __init__(self, results: ResultsCollector):
+        self.results = results
+        self.day = None
+        self.hist = {}      # symbol -> last 3 closed candles
+        self.auto_sum = {}  # symbol -> running sum of (high-low)/low  (for Auto threshold)
+        self.auto_n = {}    # symbol -> number of candles seen today
+
+    def _reset_for_new_day(self, day):
+        self.day = day
+        self.hist.clear()
+        self.auto_sum.clear()
+        self.auto_n.clear()
+
+    def on_candle_close(self, symbol, candle):
+        day = datetime.fromtimestamp(candle["start"]).date()
+        if self.day != day:
+            self._reset_for_new_day(day)
+
+        # Keep history for ALL symbols so the 3-candle window is ready at 9:30
+        hist = self.hist.setdefault(symbol, [])
+        hist.append(candle)
+        del hist[:-3]
+
+        # Auto threshold bookkeeping: ta.cum((high - low) / low) / bar_index
+        self.auto_sum[symbol] = self.auto_sum.get(symbol, 0.0) + (
+            (candle["high"] - candle["low"]) / candle["low"] if candle["low"] > 0 else 0.0
+        )
+        self.auto_n[symbol] = self.auto_n.get(symbol, 0) + 1
+
+        if len(hist) < 3:
+            return
+        start_dt = datetime.fromtimestamp(candle["start"])
+        if start_dt.time() < FVG_START_TIME:
+            return
+
+        name = clean_symbol(symbol)
+        in_bull_list = name in self.results.bullish
+        in_bear_list = name in self.results.bearish
+        if not (in_bull_list or in_bear_list):
+            return
+
+        c0, c1, c2 = hist            # c0 = [2], c1 = [1], c2 = current (just closed)
+        if FVG_AUTO:
+            bar_index = self.auto_n[symbol] - 1
+            threshold = self.auto_sum[symbol] / bar_index if bar_index > 0 else 0.0
+        else:
+            threshold = FVG_THRESHOLD_PCT / 100
+
+        bull_fvg = (
+            c2["low"] > c0["high"] and c1["close"] > c0["high"]
+            and (c2["low"] - c0["high"]) / c0["high"] > threshold
+        )
+        bear_fvg = (
+            c2["high"] < c0["low"] and c1["close"] < c0["low"]
+            and (c0["low"] - c2["high"]) / c2["high"] > threshold
+        )
+        if not (bull_fvg or bear_fvg):
+            return
+
+        kind = "Bullish" if bull_fvg else "Bearish"
+        if FVG_ONLY_MATCHING_DIRECTION and (
+            (bull_fvg and not in_bull_list) or (bear_fvg and not in_bear_list)
+        ):
+            return
+
+        zone_lo, zone_hi = (c0["high"], c2["low"]) if bull_fvg else (c2["high"], c0["low"])
+        close_dt = start_dt + timedelta(minutes=CANDLE_INTERVAL_MINUTES)
+        origin = "Bullish list" if in_bull_list else "Bearish list"
+        msg = (f"FVG ALERT | {name} | {kind} FVG | zone {zone_lo:.2f} - {zone_hi:.2f} "
+               f"| {CANDLE_INTERVAL_MINUTES}m candle closed {close_dt:%H:%M} | from {origin}")
+
+        color = "\033[92m" if bull_fvg else "\033[91m"
+        print(f"{color}{msg}\033[0m")
+        with open(ALERT_LOG_FILE, "a") as f:
+            f.write(f"[{datetime.now().isoformat()}] {msg}\n")
+        log_verbose(f"[{symbol}] FVG detected: {kind} threshold={threshold:.5f}")
+
+
+# ─────────────────────────────────────────────
 # Main
 # ─────────────────────────────────────────────
 async def main():
@@ -438,6 +538,7 @@ async def main():
     )
     results = ResultsCollector(flush_time_of_day=flush_dt.time())
     pre_filter = PreFilter(PRE_FILTER_TIME)
+    fvg_alerter = FVGAlerter(results)
 
     builders = {sym: CandleBuilder(CANDLE_INTERVAL_MINUTES) for sym in symbol_by_token.values()}
     vwaps = {sym: VWAPCalculator() for sym in symbol_by_token.values()}
@@ -496,6 +597,7 @@ async def main():
             if closed:
                 for strat in strategies[symbol]:
                     strat.on_candle_close(closed, vwap_snapshot if vwap_snapshot is not None else new_vwap)
+                fvg_alerter.on_candle_close(symbol, closed)
 
             now = datetime.now()
             pre_filter.maybe_run(now, strategies, builders, vwaps)
@@ -505,4 +607,4 @@ async def main():
 if __name__ == "__main__":
     asyncio.run(main())
 
-#      python kotak_3candle_vwap_strategy.py
+#    python kotak_vwap_fvg.py

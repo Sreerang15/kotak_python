@@ -1,0 +1,1 @@
+{"url": "wss://sfeed.kotaksecurities.com/apifeed", "reconnect_count": 0, "event": "sfeed_disconnected", "environment": "prod", "level": "warning", "logger": "neo_api_client.websocket.feed.client", "app": "neo_api_client", "timestamp": "2026-12-14T09:51:09.464618+05:30"}

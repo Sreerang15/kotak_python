@@ -1,0 +1,4 @@
+*.parquet
+*.csv
+*.empty
+*.env

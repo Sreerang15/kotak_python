@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nifty 5-Min + VTD + Measure</title>
+    <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+    <style>
+      :root {
+        --bg: #0f1115;
+        --card: #1a1d24;
+        --border: #2a2e38;
+        --text: #e6e8ee;
+        --muted: #8b93a7;
+        --accent: #3b82f6;
+        --accent-dim: #1e3a8a;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family:
+          Inter,
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      header {
+        background: var(--card);
+        border-bottom: 1px solid var(--border);
+        padding: 10px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .top-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      h1 {
+        font-size: 17px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .controls {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-left: auto;
+      }
+      button,
+      select,
+      input[type="date"],
+      input[type="search"] {
+        background: #252932;
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 7px 11px;
+        border-radius: 6px;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #2f3542;
+      }
+      button.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: white;
+        font-weight: 500;
+      }
+      button.primary:hover {
+        background: #2563eb;
+      }
+
+      #watchlists {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .chip {
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 500;
+        background: #252932;
+        border: 1px solid var(--border);
+        color: var(--muted);
+        cursor: pointer;
+        user-select: none;
+        transition: all 0.15s;
+      }
+      .chip:hover {
+        border-color: #4b5563;
+        color: var(--text);
+      }
+      .chip.active {
+        background: var(--accent-dim);
+        border-color: var(--accent);
+        color: #93c5fd;
+      }
+
+      #status {
+        font-size: 12px;
+        color: var(--muted);
+        min-width: 180px;
+      }
+      #error {
+        color: #f87171;
+        font-size: 12px;
+      }
+
+      #chart-container {
+        flex: 1;
+        position: relative;
+        min-height: 0;
+        isolation: isolate; /* stacking context so overlays sit above LWC canvas */
+      }
+      #indicator-container {
+        height: 160px;
+        border-top: 1px solid var(--border);
+        position: relative;
+        isolation: isolate;
+      }
+
+      .info-bar {
+        background: var(--card);
+        border-top: 1px solid var(--border);
+        padding: 7px 16px;
+        font-size: 12px;
+        color: var(--muted);
+        display: flex;
+        gap: 20px;
+        align-items: center;
+      }
+      .info-bar span b {
+        color: var(--text);
+      }
+      .hint {
+        margin-left: auto;
+        color: #6b7280;
+        font-size: 11px;
+      }
+
+      /* Measure toggle button */
+      #measureToggle {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        z-index: 70;
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        background: #1a1d24;
+        border: 1px solid #2a2e38;
+        color: #8b93a7;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.15s;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      }
+      #measureToggle:hover {
+        background: #252932;
+        color: #e6e8ee;
+        border-color: #3b82f6;
+      }
+      #measureToggle.active {
+        background: #1e3a8a;
+        border-color: #3b82f6;
+        color: #93c5fd;
+      }
+      #measureToggle svg {
+        width: 20px;
+        height: 20px;
+        pointer-events: none;
+      }
+
+      /* Measure tooltip */
+      #measureTip {
+        position: absolute;
+        pointer-events: none;
+        background: rgba(15, 17, 21, 0.95);
+        border: 1px solid #3b82f6;
+        color: #e6e8ee;
+        padding: 6px 10px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 500;
+        white-space: nowrap;
+        z-index: 60;
+        display: none;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+      }
+      #measureTip.up {
+        border-color: #22c55e;
+        color: #86efac;
+      }
+      #measureTip.down {
+        border-color: #ef4444;
+        color: #fca5a5;
+      }
+
+      /* Measure box */
+      #measureBox {
+        position: absolute;
+        pointer-events: none;
+        border: 1.5px dashed #3b82f6;
+        background: rgba(59, 130, 246, 0.08);
+        z-index: 40;
+        display: none;
+        border-radius: 2px;
+      }
+      #measureBox.up {
+        border-color: #22c55e;
+        background: rgba(34, 197, 94, 0.1);
+      }
+      #measureBox.down {
+        border-color: #ef4444;
+        background: rgba(239, 68, 68, 0.1);
+      }
+
+      /* 09:40 vertical line — light yellow, above canvas */
+      .vline-940 {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 1.5px;
+        background: #facc15; /* light yellow */
+        opacity: 0.7;
+        pointer-events: none;
+        z-index: 50;
+        display: none;
+        margin: 0;
+        padding: 0;
+        transform: translateX(-50%); /* center on the bar */
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="top-row">
+        <h1>Nifty 5-Min + VTD</h1>
+        <div class="controls">
+          <button class="primary" id="folderBtn">Select Root Folder</button>
+          <input
+            type="search"
+            id="searchBox"
+            placeholder="Filter stocks…"
+            disabled
+            style="width: 140px"
+          />
+          <select id="stockSelect" disabled style="min-width: 160px">
+            <option value="">— Select stock —</option>
+          </select>
+          <input type="date" id="datePicker" disabled />
+          <span id="status">No folder selected</span>
+          <span id="error"></span>
+        </div>
+      </div>
+      <div id="watchlists"></div>
+    </header>
+
+    <div id="chart-container">
+      <div id="measureToggle" title="Toggle Measure Tool">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="M3 3v18h18" />
+          <path d="M7 15l4-4 3 3 5-6" />
+          <circle cx="7" cy="15" r="1.5" fill="currentColor" />
+          <circle cx="19" cy="8" r="1.5" fill="currentColor" />
+        </svg>
+      </div>
+
+      <div id="vlineMain" class="vline-940"></div>
+      <div id="measureBox"></div>
+      <div id="measureTip"></div>
+    </div>
+
+    <div id="indicator-container">
+      <div id="vlineInd" class="vline-940"></div>
+    </div>
+
+    <div class="info-bar">
+      <span>Active: <b id="activeCount">0</b></span>
+      <span>Visible: <b id="stockCount">0</b></span>
+      <span>Bars: <b id="rowCount">—</b></span>
+      <span>Range: <b id="dateRange">—</b></span>
+      <span>Day: <b id="dayCount">—</b></span>
+      <span class="hint">Measure icon (top-left) · ↑ ↓ change stock</span>
+    </div>
+
+    <script type="module">
+      import { parquetReadObjects } from "https://cdn.jsdelivr.net/npm/hyparquet@1.35.1/+esm";
+      import { compressors } from "https://cdn.jsdelivr.net/npm/hyparquet-compressors@1.1.1/+esm";
+
+      // ─── VTD parameters ─────────────────────────────────────
+      const ACCUM_LEN = 3;
+      const SIGNAL_LEN = 10;
+      const SPIKE_MULT = 2.0;
+      const SPIKE_STD_LEN = 20;
+
+      // ─── State ──────────────────────────────────────────────
+      const fileHandles = new Map();
+      const sectors = new Map();
+      const activeSectors = new Set();
+      const dataCache = new Map();
+
+      let currentData = [];
+      let currentStock = null;
+      let lockedDate = null;
+      let visibleStocks = [];
+      let timeOf940 = null; // unix seconds of 09:40 on the selected day
+
+      let candleSeries, histSeries, signalSeries;
+      let chart, indChart;
+
+      // Measure tool
+      let measureMode = false;
+      let isMeasuring = false;
+      let measureStartPrice = null;
+      let measureStartY = 0;
+
+      function setStatus(msg) {
+        document.getElementById("status").textContent = msg;
+      }
+      function setError(msg) {
+        document.getElementById("error").textContent = msg || "";
+      }
+
+      // ─── Charts ─────────────────────────────────────────────
+      function initCharts() {
+        const chartEl = document.getElementById("chart-container");
+        const indEl = document.getElementById("indicator-container");
+
+        chart = LightweightCharts.createChart(chartEl, {
+          layout: { background: { color: "#0f1115" }, textColor: "#d1d5db" },
+          grid: {
+            vertLines: { color: "#1f2937" },
+            horzLines: { color: "#1f2937" },
+          },
+          crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
+          rightPriceScale: { borderColor: "#2a2e38" },
+          timeScale: {
+            borderColor: "#2a2e38",
+            timeVisible: true,
+            secondsVisible: false,
+          },
+        });
+
+        candleSeries = chart.addCandlestickSeries({
+          upColor: "#22c55e",
+          downColor: "#ef4444",
+          borderUpColor: "#22c55e",
+          borderDownColor: "#ef4444",
+          wickUpColor: "#22c55e",
+          wickDownColor: "#ef4444",
+        });
+
+        indChart = LightweightCharts.createChart(indEl, {
+          layout: { background: { color: "#0f1115" }, textColor: "#d1d5db" },
+          grid: {
+            vertLines: { color: "#1f2937" },
+            horzLines: { color: "#1f2937" },
+          },
+          rightPriceScale: { borderColor: "#2a2e38" },
+          timeScale: { borderColor: "#2a2e38", visible: false },
+        });
+
+        histSeries = indChart.addHistogramSeries({
+          priceFormat: { type: "volume" },
+        });
+
+        signalSeries = indChart.addLineSeries({
+          color: "#f59e0b",
+          lineWidth: 2,
+          priceLineVisible: false,
+          lastValueVisible: false,
+        });
+
+        // Sync time scales
+        chart.timeScale().subscribeVisibleLogicalRangeChange((r) => {
+          if (r) indChart.timeScale().setVisibleLogicalRange(r);
+          update940Line();
+        });
+        indChart.timeScale().subscribeVisibleLogicalRangeChange((r) => {
+          if (r) chart.timeScale().setVisibleLogicalRange(r);
+          update940Line();
+        });
+
+        // Also update on scroll/zoom
+        chart
+          .timeScale()
+          .subscribeVisibleTimeRangeChange(() => update940Line());
+
+        const ro = new ResizeObserver(() => {
+          chart.applyOptions({
+            width: chartEl.clientWidth,
+            height: chartEl.clientHeight,
+          });
+          indChart.applyOptions({
+            width: indEl.clientWidth,
+            height: indEl.clientHeight,
+          });
+          update940Line();
+        });
+        ro.observe(chartEl);
+        ro.observe(indEl);
+
+        // Re-append vlines last so they paint above LWC canvases
+        const vMain = document.getElementById("vlineMain");
+        const vInd = document.getElementById("vlineInd");
+        if (vMain) chartEl.appendChild(vMain);
+        if (vInd) indEl.appendChild(vInd);
+
+        setupMeasureTool(chartEl);
+      }
+
+      // ─── 09:40 vertical line (price chart + indicator) ───────
+      function update940Line() {
+        const vMain = document.getElementById("vlineMain");
+        const vInd = document.getElementById("vlineInd");
+
+        if (!timeOf940 || !chart) {
+          vMain.style.display = "none";
+          vInd.style.display = "none";
+          return;
+        }
+
+        // Coordinate relative to chart container (includes full width)
+        const x = chart.timeScale().timeToCoordinate(timeOf940);
+
+        if (x === null || !Number.isFinite(x)) {
+          vMain.style.display = "none";
+          vInd.style.display = "none";
+          return;
+        }
+
+        // Keep line on top of LWC canvases
+        const left = Math.round(x) + "px";
+        vMain.style.display = "block";
+        vMain.style.left = left;
+        vMain.style.zIndex = "50";
+        vInd.style.display = "block";
+        vInd.style.left = left;
+        vInd.style.zIndex = "50";
+      }
+
+      // ─── Measure tool ───────────────────────────────────────
+      function setupMeasureTool(container) {
+        const tip = document.getElementById("measureTip");
+        const box = document.getElementById("measureBox");
+        const toggleBtn = document.getElementById("measureToggle");
+
+        const fullEnable = {
+          handleScroll: {
+            mouseWheel: true,
+            pressedMouseMove: true,
+            horzTouchDrag: true,
+            vertTouchDrag: true,
+          },
+          handleScale: {
+            axisPressedMouseMove: true,
+            axisDoubleClickReset: true,
+            mouseWheel: true,
+            pinch: true,
+          },
+        };
+
+        toggleBtn.addEventListener("click", () => {
+          measureMode = !measureMode;
+          toggleBtn.classList.toggle("active", measureMode);
+          toggleBtn.title = measureMode
+            ? "Measure Mode ON (click to turn off)"
+            : "Toggle Measure Tool";
+          container.style.cursor = measureMode ? "crosshair" : "";
+        });
+
+        container.addEventListener("pointerdown", (e) => {
+          if (!measureMode || e.button !== 0) return;
+          if (e.target.closest("#measureToggle")) return;
+
+          const rect = container.getBoundingClientRect();
+          const y = e.clientY - rect.top;
+          const price = candleSeries.coordinateToPrice(y);
+          if (price === null) return;
+
+          isMeasuring = true;
+          measureStartPrice = price;
+          measureStartY = y;
+
+          chart.applyOptions({ handleScroll: false, handleScale: false });
+
+          tip.style.display = "block";
+          box.style.display = "block";
+          tip.textContent = "0.00 (0.00%)";
+          tip.className = "";
+          box.className = "";
+          updateMeasureUI(e, y, tip, box, container);
+        });
+
+        container.addEventListener("pointermove", (e) => {
+          if (!isMeasuring) return;
+
+          const rect = container.getBoundingClientRect();
+          const y = e.clientY - rect.top;
+          const price = candleSeries.coordinateToPrice(y);
+          if (price === null || measureStartPrice === null) return;
+
+          const change = price - measureStartPrice;
+          const pct = (change / measureStartPrice) * 100;
+          const sign = change >= 0 ? "+" : "";
+
+          tip.textContent = `${sign}${change.toFixed(2)}  (${sign}${pct.toFixed(2)}%)`;
+          tip.className = change >= 0 ? "up" : "down";
+          box.className = change >= 0 ? "up" : "down";
+
+          updateMeasureUI(e, y, tip, box, container);
+        });
+
+        const endMeasure = () => {
+          if (!isMeasuring) return;
+          isMeasuring = false;
+          measureStartPrice = null;
+          chart.applyOptions(fullEnable);
+
+          setTimeout(() => {
+            if (!isMeasuring) {
+              tip.style.display = "none";
+              box.style.display = "none";
+            }
+          }, 900);
+        };
+
+        container.addEventListener("pointerup", endMeasure);
+        container.addEventListener("pointerleave", endMeasure);
+        container.addEventListener("pointercancel", endMeasure);
+      }
+
+      function updateMeasureUI(e, currentY, tip, box, container) {
+        const rect = container.getBoundingClientRect();
+        const offset = 18;
+        tip.style.left = e.clientX - rect.left + offset + "px";
+        tip.style.top = e.clientY - rect.top + offset + "px";
+
+        const top = Math.min(measureStartY, currentY);
+        const height = Math.abs(currentY - measureStartY);
+
+        box.style.left = "0px";
+        box.style.width = "100%";
+        box.style.top = top + "px";
+        box.style.height = Math.max(height, 2) + "px";
+      }
+
+      // ─── Timestamp helper ───────────────────────────────────
+      function toUnixSeconds(t) {
+        if (t == null) return null;
+        if (typeof t === "number") {
+          if (t > 1e15) return Math.floor(t / 1e9);
+          if (t > 1e12) return Math.floor(t / 1000);
+          return Math.floor(t);
+        }
+        if (typeof t === "bigint") {
+          const n = Number(t);
+          if (n > 1e15) return Math.floor(n / 1e9);
+          if (n > 1e12) return Math.floor(n / 1000);
+          return Math.floor(n);
+        }
+        if (t instanceof Date) return Math.floor(t.getTime() / 1000);
+        if (typeof t === "string") {
+          const d = new Date(t);
+          return isNaN(d) ? null : Math.floor(d.getTime() / 1000);
+        }
+        return null;
+      }
+
+      // ─── Volume Trend Delta Plus ────────────────────────────
+      function computeVTD(candles) {
+        const n = candles.length;
+        if (n === 0) return;
+
+        const barDelta = new Array(n);
+        for (let i = 0; i < n; i++) {
+          const c = candles[i];
+          const rng = c.high - c.low;
+          barDelta[i] =
+            rng <= 0
+              ? 0
+              : (c.volume * (c.close - c.low - (c.high - c.close))) / rng;
+        }
+
+        const hist = new Array(n).fill(NaN);
+        for (let i = ACCUM_LEN - 1; i < n; i++) {
+          let sum = 0;
+          for (let j = 0; j < ACCUM_LEN; j++) sum += barDelta[i - j];
+          hist[i] = sum;
+        }
+
+        const signal = new Array(n).fill(NaN);
+        const k = 2 / (SIGNAL_LEN + 1);
+        let prev = null;
+        for (let i = 0; i < n; i++) {
+          if (isNaN(hist[i])) continue;
+          if (prev === null) {
+            prev = hist[i];
+            signal[i] = hist[i];
+          } else {
+            prev = hist[i] * k + prev * (1 - k);
+            signal[i] = prev;
+          }
+        }
+
+        const spike = new Array(n).fill(false);
+        for (let i = SPIKE_STD_LEN - 1; i < n; i++) {
+          if (isNaN(hist[i])) continue;
+          let mean = 0;
+          for (let j = 0; j < SPIKE_STD_LEN; j++) mean += hist[i - j];
+          mean /= SPIKE_STD_LEN;
+          let variance = 0;
+          for (let j = 0; j < SPIKE_STD_LEN; j++) {
+            const d = hist[i - j] - mean;
+            variance += d * d;
+          }
+          const std = Math.sqrt(variance / SPIKE_STD_LEN);
+          spike[i] = Math.abs(hist[i]) > SPIKE_MULT * std;
+        }
+
+        for (let i = 0; i < n; i++) {
+          candles[i].delta = hist[i];
+          candles[i].signal = signal[i];
+          candles[i].spike = spike[i];
+        }
+      }
+
+      // ─── Collect files ──────────────────────────────────────
+      async function collectParquets(dirHandle, sector = null) {
+        for await (const [name, handle] of dirHandle.entries()) {
+          if (
+            handle.kind === "file" &&
+            name.toLowerCase().endsWith(".parquet")
+          ) {
+            const stockName = name.replace(/\.parquet$/i, "");
+            const sec = sector || "Other";
+            fileHandles.set(stockName, { handle, sector: sec });
+            if (!sectors.has(sec)) sectors.set(sec, []);
+            sectors.get(sec).push(stockName);
+          } else if (handle.kind === "directory") {
+            await collectParquets(handle, name);
+          }
+        }
+      }
+
+      // ─── Select root folder ─────────────────────────────────
+      document
+        .getElementById("folderBtn")
+        .addEventListener("click", async () => {
+          try {
+            const dirHandle = await window.showDirectoryPicker({
+              mode: "read",
+            });
+            setStatus("Scanning…");
+            setError("");
+            fileHandles.clear();
+            dataCache.clear();
+            sectors.clear();
+            activeSectors.clear();
+
+            await collectParquets(dirHandle);
+
+            const wl = document.getElementById("watchlists");
+            wl.innerHTML = "";
+            const sorted = [...sectors.keys()].sort();
+            for (const sec of sorted) {
+              // Start with all sectors deselected
+              const chip = document.createElement("div");
+              chip.className = "chip";
+              chip.textContent = sec
+                .replace(/^Nifty_?/i, "")
+                .replace(/_/g, " ");
+              chip.dataset.sector = sec;
+              chip.addEventListener("click", () => toggleWatchlist(sec, chip));
+              wl.appendChild(chip);
+            }
+
+            document.getElementById("searchBox").disabled = false;
+            document.getElementById("stockSelect").disabled = false;
+            document.getElementById("activeCount").textContent =
+              activeSectors.size;
+            refreshStockList();
+            setStatus(
+              `${fileHandles.size} stocks · ${sectors.size} watchlists`,
+            );
+          } catch (err) {
+            if (err.name !== "AbortError") {
+              setError(err.message);
+              console.error(err);
+            }
+          }
+        });
+
+      function toggleWatchlist(sector, chipEl) {
+        if (activeSectors.has(sector)) {
+          activeSectors.delete(sector);
+          chipEl.classList.remove("active");
+        } else {
+          activeSectors.add(sector);
+          chipEl.classList.add("active");
+        }
+        document.getElementById("activeCount").textContent = activeSectors.size;
+        refreshStockList();
+      }
+
+      function refreshStockList() {
+        const filter = document.getElementById("searchBox").value.toLowerCase();
+        const select = document.getElementById("stockSelect");
+        const prev = select.value;
+
+        visibleStocks = [];
+        for (const [name, info] of fileHandles) {
+          if (!activeSectors.has(info.sector)) continue;
+          if (filter && !name.toLowerCase().includes(filter)) continue;
+          visibleStocks.push(name);
+        }
+        visibleStocks.sort();
+
+        select.innerHTML = '<option value="">— Select stock —</option>';
+        for (const name of visibleStocks) {
+          const opt = document.createElement("option");
+          opt.value = name;
+          opt.textContent = name;
+          select.appendChild(opt);
+        }
+        document.getElementById("stockCount").textContent =
+          visibleStocks.length;
+        if (visibleStocks.includes(prev)) select.value = prev;
+      }
+
+      document
+        .getElementById("searchBox")
+        .addEventListener("input", refreshStockList);
+
+      // ─── Load stock ─────────────────────────────────────────
+      // Wrap ArrayBuffer as AsyncBuffer (hyparquet requires byteLength + slice)
+      function toAsyncBuffer(ab) {
+        return {
+          byteLength: ab.byteLength,
+          slice(start, end) {
+            return ab.slice(start, end);
+          },
+        };
+      }
+
+      async function loadStock(stockName) {
+        if (dataCache.has(stockName)) return dataCache.get(stockName);
+
+        const entry = fileHandles.get(stockName);
+        if (!entry) throw new Error("Handle missing");
+
+        setStatus(`Loading ${stockName}…`);
+        const file = await entry.handle.getFile();
+        const arrayBuffer = await file.arrayBuffer();
+        if (!arrayBuffer || !(arrayBuffer.byteLength > 0)) {
+          throw new Error("Empty or invalid parquet file");
+        }
+
+        // Must pass { file: AsyncBuffer } — not the buffer alone
+        const rows = await parquetReadObjects({
+          file: toAsyncBuffer(arrayBuffer),
+          compressors,
+        });
+
+        const candles = [];
+        for (const r of rows) {
+          const time = toUnixSeconds(
+            r.ts ?? r.timestamp ?? r.time ?? r.Date ?? r.datetime,
+          );
+          if (time == null) continue;
+          const open = Number(r.Open ?? r.open);
+          const high = Number(r.High ?? r.high);
+          const low = Number(r.Low ?? r.low);
+          const close = Number(r.Close ?? r.close);
+          const volume = Number(r.Volume ?? r.volume ?? 0);
+          if ([open, high, low, close].some((v) => isNaN(v))) continue;
+          candles.push({ time, open, high, low, close, volume });
+        }
+        candles.sort((a, b) => a.time - b.time);
+        computeVTD(candles);
+        dataCache.set(stockName, candles);
+        return candles;
+      }
+
+      // ─── Select stock ───────────────────────────────────────
+      document
+        .getElementById("stockSelect")
+        .addEventListener("change", async (e) => {
+          const name = e.target.value;
+          if (!name) return;
+          await selectStock(name);
+        });
+
+      async function selectStock(name) {
+        try {
+          currentStock = name;
+          currentData = await loadStock(name);
+          document.getElementById("stockSelect").value = name;
+          document.getElementById("rowCount").textContent =
+            currentData.length.toLocaleString();
+
+          if (!currentData.length) {
+            setStatus(`${name}: empty`);
+            return;
+          }
+
+          const first = new Date(currentData[0].time * 1000);
+          const last = new Date(
+            currentData[currentData.length - 1].time * 1000,
+          );
+
+          const picker = document.getElementById("datePicker");
+          picker.min = first.toISOString().slice(0, 10);
+          picker.max = last.toISOString().slice(0, 10);
+          picker.disabled = false;
+
+          document.getElementById("dateRange").textContent =
+            `${first.toLocaleDateString()} → ${last.toLocaleDateString()}`;
+
+          if (!lockedDate) lockedDate = last.toISOString().slice(0, 10);
+          picker.value = lockedDate;
+          picker.dispatchEvent(new Event("change"));
+          setStatus(name);
+        } catch (err) {
+          setError(`${name}: ${err.message}`);
+          console.error(err);
+        }
+      }
+
+      // ─── Date / render ──────────────────────────────────────
+      document.getElementById("datePicker").addEventListener("change", (e) => {
+        const dateStr = e.target.value;
+        if (!dateStr) return;
+        lockedDate = dateStr;
+
+        if (!currentData.length) return;
+
+        const dayStart = Math.floor(
+          new Date(dateStr + "T00:00:00").getTime() / 1000,
+        );
+        const dayEnd = dayStart + 86400;
+        const dayCandles = currentData.filter(
+          (c) => c.time >= dayStart && c.time < dayEnd,
+        );
+        document.getElementById("dayCount").textContent = dayCandles.length;
+
+        // Find 09:40 candle — try local hours, UTC hours, and IST offset
+        timeOf940 = null;
+        if (dayCandles.length) {
+          const is940 = (c) => {
+            const d = new Date(c.time * 1000);
+            // Local browser time
+            if (d.getHours() === 9 && d.getMinutes() === 40) return true;
+            // UTC time (data stored as pure UTC of 09:40)
+            if (d.getUTCHours() === 9 && d.getUTCMinutes() === 40) return true;
+            // IST wall-clock stored as UTC (common in NSE dumps):
+            // 09:40 IST = 04:10 UTC
+            if (d.getUTCHours() === 4 && d.getUTCMinutes() === 10) return true;
+            return false;
+          };
+
+          const hit = dayCandles.find(is940);
+          if (hit) {
+            timeOf940 = hit.time;
+          } else {
+            // Fallback candidates: local 09:40 and IST-as-UTC 09:40
+            const candidates = [
+              Math.floor(new Date(dateStr + "T09:40:00").getTime() / 1000),
+              Math.floor(
+                new Date(dateStr + "T09:40:00+05:30").getTime() / 1000,
+              ),
+              Math.floor(new Date(dateStr + "T04:10:00Z").getTime() / 1000),
+            ];
+            let best = null;
+            let bestDiff = Infinity;
+            for (const target of candidates) {
+              for (const c of dayCandles) {
+                const diff = Math.abs(c.time - target);
+                if (diff < bestDiff) {
+                  bestDiff = diff;
+                  best = c.time;
+                }
+              }
+            }
+            // Snap only if within 10 minutes of a candidate
+            if (best != null && bestDiff <= 600) timeOf940 = best;
+          }
+        }
+
+        if (!dayCandles.length) {
+          candleSeries.setData([]);
+          histSeries.setData([]);
+          signalSeries.setData([]);
+          update940Line();
+          setStatus(`No data · ${dateStr}`);
+          return;
+        }
+
+        candleSeries.setData(
+          dayCandles.map((c) => ({
+            time: c.time,
+            open: c.open,
+            high: c.high,
+            low: c.low,
+            close: c.close,
+          })),
+        );
+
+        // Marker on the 09:40 bar (backup if line is off-screen)
+        if (timeOf940 != null) {
+          candleSeries.setMarkers([
+            {
+              time: timeOf940,
+              position: "aboveBar",
+              color: "#facc15",
+              shape: "arrowDown",
+              text: "9:40",
+            },
+          ]);
+        } else {
+          candleSeries.setMarkers([]);
+        }
+
+        histSeries.setData(
+          dayCandles.map((c) => {
+            if (isNaN(c.delta)) return { time: c.time, value: 0 };
+            const isUp = c.delta >= 0;
+            const color = c.spike
+              ? isUp
+                ? "rgba(34,197,94,0.95)"
+                : "rgba(239,68,68,0.95)"
+              : isUp
+                ? "rgba(34,197,94,0.45)"
+                : "rgba(239,68,68,0.45)";
+            return { time: c.time, value: c.delta, color };
+          }),
+        );
+
+        signalSeries.setData(
+          dayCandles
+            .filter((c) => !isNaN(c.signal))
+            .map((c) => ({ time: c.time, value: c.signal })),
+        );
+
+        const firstTime = dayCandles[0].time;
+        const lastTime = dayCandles[dayCandles.length - 1].time;
+
+        requestAnimationFrame(() => {
+          chart.timeScale().setVisibleRange({ from: firstTime, to: lastTime });
+          indChart
+            .timeScale()
+            .setVisibleRange({ from: firstTime, to: lastTime });
+          chart.priceScale("right").applyOptions({ autoScale: true });
+          indChart.priceScale("right").applyOptions({ autoScale: true });
+          update940Line();
+        });
+
+        setStatus(`${currentStock} · ${dateStr}`);
+      });
+
+      // ─── Keyboard ↑ ↓ ───────────────────────────────────────
+      document.addEventListener("keydown", (e) => {
+        if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT")
+          return;
+        if (!visibleStocks.length) return;
+
+        const idx = visibleStocks.indexOf(currentStock);
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          selectStock(visibleStocks[(idx + 1) % visibleStocks.length]);
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          selectStock(
+            visibleStocks[
+              (idx - 1 + visibleStocks.length) % visibleStocks.length
+            ],
+          );
+        }
+      });
+
+      // Init
+      initCharts();
+    </script>
+  </body>
+</html>
