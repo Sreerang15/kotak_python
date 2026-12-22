@@ -19,7 +19,7 @@
     AXISBANK        9:45     985.90    101   +0.003287    +1.11%  10:55  15:15
 
 2025-01-20  INDEX NIFTYAUTO  SELL  index entry 9:45
-  ELECTED: UNOMINDA  entry time 9:45  price 1054.40  qty 94  exit TP at 10:05  net +1.41%  charges Rs 58  P&L Rs +1,408
+  ELECTED: UNOMINDA  entry time 9:45  price 1054.40  qty 94  exit TP at 10:05  net +1.31%  charges Rs 58  P&L Rs +1,309
   ALL PASSED (3):
     stock          entry      price    qty   pvt slope  max move     at  result
     UNOMINDA        9:45    1054.40     94     +0.0042    +2.50%  10:10  TP
@@ -27,7 +27,7 @@
     TVSMOTOR       10:05    2248.50     44   +0.001923    +0.16%  10:05  15:15
 
 2025-01-21  INDEX NFTCONSDUR  SELL  index entry 9:45
-  ELECTED: KALYANKJIL  entry time 9:55  price 502.45  qty 199  exit TP at 13:05  net +1.42%  charges Rs 59  P&L Rs +1,421
+  ELECTED: KALYANKJIL  entry time 9:55  price 502.45  qty 199  exit TP at 13:05  net +1.32%  charges Rs 59  P&L Rs +1,321
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     KALYANKJIL      9:55     502.45    199   +0.001117    +3.07%  14:40  TP
@@ -40,7 +40,7 @@
   no stock passed
 
 2025-01-28  INDEX NFTCONSDUR  SELL  index entry 9:45
-  ELECTED: PGEL  entry time 9:45  price 675.00  qty 148  exit TP at 9:55  net +1.42%  charges Rs 59  P&L Rs +1,420
+  ELECTED: PGEL  entry time 9:45  price 675.00  qty 148  exit TP at 9:55  net +1.32%  charges Rs 59  P&L Rs +1,320
   ALL PASSED (4):
     stock          entry      price    qty   pvt slope  max move     at  result
     PGEL            9:45     675.00    148   +0.005141   +11.55%  11:10  TP
@@ -62,7 +62,7 @@
   no stock passed
 
 2025-02-07  INDEX CNXMETAL  BUY  index entry 9:45
-  ELECTED: JSWSTEEL  entry time 9:45  price 965.95  qty 103  exit TP at 15:10  net +1.41%  charges Rs 59  P&L Rs +1,413
+  ELECTED: JSWSTEEL  entry time 9:45  price 965.95  qty 103  exit TP at 13:40  net +1.31%  charges Rs 59  P&L Rs +1,314
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     JSWSTEEL        9:45     965.95    103   +0.002923    +1.80%  15:10  TP
@@ -78,7 +78,7 @@
   no stock passed
 
 2025-02-14  INDEX NFTHEALTHC  SELL  index entry 9:45
-  ELECTED: LAURUSLABS  entry time 9:45  price 581.30  qty 172  exit TP at 10:05  net +1.42%  charges Rs 59  P&L Rs +1,421
+  ELECTED: LAURUSLABS  entry time 9:45  price 581.30  qty 172  exit TP at 9:55  net +1.32%  charges Rs 59  P&L Rs +1,321
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     LAURUSLABS      9:45     581.30    172   +0.006648    +7.23%  13:45  TP
@@ -101,7 +101,7 @@
   no stock passed
 
 2025-02-21  INDEX NIFTYAUTO  SELL  index entry 9:45
-  ELECTED: TVSMOTOR  entry time 10:15  price 2343.75  qty 42  exit TP at 13:45  net +1.40%  charges Rs 58  P&L Rs +1,399
+  ELECTED: TVSMOTOR  entry time 10:15  price 2343.75  qty 42  exit TP at 13:45  net +1.30%  charges Rs 58  P&L Rs +1,300
   ALL PASSED (4):
     stock          entry      price    qty   pvt slope  max move     at  result
     TVSMOTOR       10:15    2343.75     42   +0.003238    +1.76%  13:45  TP
@@ -123,7 +123,7 @@
   no stock passed
 
 2025-02-28  INDEX NIFTYIT  SELL  index entry 9:45
-  ELECTED: TCS  entry time 9:45  price 3518.90  qty 28  exit TP at 11:20  net +1.40%  charges Rs 58  P&L Rs +1,400
+  ELECTED: TCS  entry time 9:45  price 3518.90  qty 28  exit TP at 11:10  net +1.30%  charges Rs 58  P&L Rs +1,301
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     TCS             9:45    3518.90     28   +0.003228    +1.75%  11:20  TP
@@ -143,7 +143,7 @@
     GAIL           12:05     153.45    651   +0.002577    +0.08%  12:05  15:15
 
 2025-03-06  INDEX CNXMETAL  BUY  index entry 9:45
-  ELECTED: TATASTEEL  entry time 10:40  price 149.15  qty 670  exit TP at 13:10  net +1.42%  charges Rs 59  P&L Rs +1,420
+  ELECTED: TATASTEEL  entry time 10:40  price 149.15  qty 670  exit TP at 13:00  net +1.32%  charges Rs 59  P&L Rs +1,320
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     TATASTEEL      10:40     149.15    670   +0.003451    +2.04%  14:05  TP
@@ -153,7 +153,7 @@
     NATIONALUM     11:55     192.57    519  +0.0006313    +0.69%  14:30  15:15
 
 2025-03-12  INDEX NIFTYIT  SELL  index entry 9:45
-  ELECTED: WIPRO  entry time 9:45  price 268.45  qty 372  exit TP at 10:10  net +1.42%  charges Rs 59  P&L Rs +1,419
+  ELECTED: WIPRO  entry time 9:45  price 268.45  qty 372  exit TP at 10:10  net +1.32%  charges Rs 59  P&L Rs +1,319
   ALL PASSED (4):
     stock          entry      price    qty   pvt slope  max move     at  result
     WIPRO           9:45     268.45    372   +0.003384    +2.33%  10:50  TP
@@ -191,10 +191,10 @@
     INFY            9:45    1624.70     61   +0.001759    +0.70%  14:25  15:15
     OFSS            9:45    8098.00     12   +0.003404    +0.64%   9:50  SL
     PERSISTENT      9:45    5565.00     17   +0.003096    +1.22%  14:35  15:15
-    COFORGE         9:45    1592.81     62   +0.002088    +1.49%  12:45  15:15
+    COFORGE         9:45    1592.81     62   +0.002088    +1.49%  12:45  TP
 
 2025-03-27  INDEX NIFTYPSUBANK  BUY  index entry 9:45
-  ELECTED: BANKBARODA  entry time 9:45  price 226.85  qty 440  exit TP at 15:05  net +1.42%  charges Rs 59  P&L Rs +1,418
+  ELECTED: BANKBARODA  entry time 9:45  price 226.85  qty 440  exit TP at 15:05  net +1.32%  charges Rs 59  P&L Rs +1,318
   ALL PASSED (3):
     stock          entry      price    qty   pvt slope  max move     at  result
     BANKBARODA      9:45     226.85    440   +0.004164    +2.13%  15:10  TP
@@ -211,7 +211,7 @@
     BRITANNIA      12:00    4956.45     20   +0.002767    +0.51%  12:10  15:15
 
 2025-04-03  INDEX NIFTYIT  SELL  index entry 9:45
-  ELECTED: PERSISTENT  entry time 9:45  price 4938.10  qty 20  exit TP at 9:55  net +1.40%  charges Rs 58  P&L Rs +1,403
+  ELECTED: PERSISTENT  entry time 9:45  price 4938.10  qty 20  exit TP at 9:55  net +1.30%  charges Rs 58  P&L Rs +1,305
   ALL PASSED (4):
     stock          entry      price    qty   pvt slope  max move     at  result
     PERSISTENT      9:45    4938.10     20    +0.00341    +3.26%  15:05  TP
@@ -220,7 +220,7 @@
     KPITTECH        9:55    1238.80     80   +0.004651    +2.08%  15:10  TP
 
 2025-04-04  INDEX CNXMETAL  SELL  index entry 9:45
-  ELECTED: NATIONALUM  entry time 9:45  price 163.21  qty 612  exit TP at 10:30  net +1.42%  charges Rs 59  P&L Rs +1,420
+  ELECTED: NATIONALUM  entry time 9:45  price 163.21  qty 612  exit TP at 10:30  net +1.32%  charges Rs 59  P&L Rs +1,320
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     NATIONALUM      9:45     163.21    612   +0.004373    +4.07%  15:00  TP
@@ -244,13 +244,13 @@
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     BANKINDIA       9:45     120.02    833   +0.003509    +1.23%  13:20  15:15
-    CANBK           9:45      98.04   1019   +0.002307    +1.48%  13:35  15:15
+    CANBK           9:45      98.04   1019   +0.002307    +1.48%  13:35  TP
     UNIONBANK       9:45     129.09    774   +0.002638    +0.63%  12:15  15:15
     MAHABANK        9:45      50.03   1998   +0.002419    +2.32%  11:05  TP
     SBIN            9:45     819.85    121   +0.002546    +0.54%  11:10  15:15
 
 2025-04-28  INDEX NIFTOILGAS  BUY  index entry 9:45
-  ELECTED: RELIANCE  entry time 9:45  price 1337.80  qty 74  exit TP at 11:45  net +1.41%  charges Rs 59  P&L Rs +1,406
+  ELECTED: RELIANCE  entry time 9:45  price 1337.80  qty 74  exit TP at 10:40  net +1.31%  charges Rs 59  P&L Rs +1,307
   ALL PASSED (1):
     stock          entry      price    qty   pvt slope  max move     at  result
     RELIANCE        9:45    1337.80     74   +0.001046    +2.75%  13:40  TP
@@ -266,7 +266,7 @@
     OIL             9:45     415.35    240   +0.003998    +0.26%   9:45  15:15
 
 2025-05-05  INDEX NIFTOILGAS  BUY  index entry 9:45
-  ELECTED: HINDPETRO  entry time 9:45  price 406.75  qty 245  exit TP at 11:50  net +1.42%  charges Rs 59  P&L Rs +1,416
+  ELECTED: HINDPETRO  entry time 9:45  price 406.75  qty 245  exit TP at 11:45  net +1.32%  charges Rs 59  P&L Rs +1,316
   ALL PASSED (3):
     stock          entry      price    qty   pvt slope  max move     at  result
     HINDPETRO       9:45     406.75    245   +0.006275    +1.78%  11:55  TP
@@ -274,7 +274,7 @@
     IOC             9:45     148.79    672   +0.005056    +0.64%  10:40  15:15
 
 2025-05-12  INDEX NIFTYIT  BUY  index entry 9:45
-  ELECTED: OFSS  entry time 9:45  price 8293.50  qty 12  exit TP at 9:55  net +1.41%  charges Rs 59  P&L Rs +1,414
+  ELECTED: OFSS  entry time 9:45  price 8293.50  qty 12  exit TP at 9:55  net +1.31%  charges Rs 59  P&L Rs +1,314
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     OFSS            9:45    8293.50     12  +0.0009934    +5.32%  15:10  TP
@@ -323,20 +323,20 @@
     BANKINDIA      12:35     129.92    769   +0.004225    +0.02%  12:35  15:15
 
 2025-06-10  INDEX NIFTYIT  BUY  index entry 9:45
-  ELECTED: OFSS  entry time 9:45  price 9338.00  qty 10  exit TP at 11:35  net +1.33%  charges Rs 57  P&L Rs +1,325
+  ELECTED: OFSS  entry time 9:45  price 9338.00  qty 10  exit TP at 11:35  net +1.23%  charges Rs 57  P&L Rs +1,232
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     OFSS            9:45    9338.00     10   +0.002291    +1.91%  13:15  TP
-    MPHASIS         9:45    2646.50     37   +0.003465    +1.45%  12:25  15:15
+    MPHASIS         9:45    2646.50     37   +0.003465    +1.45%  12:25  TP
     WIPRO           9:45     253.89    393   +0.001411    +0.75%  12:35  15:15
     PERSISTENT     10:15    5936.50     16   +0.002766    +1.90%  11:35  TP
     COFORGE         9:45    1880.00     53   +0.005573    +0.24%   9:45  SL
 
 2025-06-11  INDEX NIFTOILGAS  BUY  index entry 9:45
-  ELECTED: BPCL  entry time 9:45  price 329.75  qty 303  exit 15:15 at 15:15  net +1.12%  charges Rs 59  P&L Rs +1,118
+  ELECTED: BPCL  entry time 9:45  price 329.75  qty 303  exit TP at 13:20  net +1.32%  charges Rs 59  P&L Rs +1,320
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
-    BPCL            9:45     329.75    303   +0.003455    +1.44%  13:15  15:15
+    BPCL            9:45     329.75    303   +0.003455    +1.44%  13:15  TP
     IOC             9:45     145.26    688   +0.004865    +1.30%  12:00  15:15
     RELIANCE        9:45    1461.00     68   +0.002699    +0.34%   9:50  15:15
     ONGC            9:45     248.10    403    +0.00373    +0.93%  12:45  15:15
@@ -352,7 +352,7 @@
     DIVISLAB       12:00    6789.00     14   +0.001202    +0.23%  12:50  15:15
 
 2025-06-27  INDEX CNXMETAL  BUY  index entry 9:45
-  ELECTED: ADANIENT  entry time 9:45  price 2543.85  qty 39  exit TP at 13:50  net +1.41%  charges Rs 59  P&L Rs +1,409
+  ELECTED: ADANIENT  entry time 9:45  price 2543.85  qty 39  exit TP at 13:45  net +1.31%  charges Rs 59  P&L Rs +1,310
   ALL PASSED (2):
     stock          entry      price    qty   pvt slope  max move     at  result
     ADANIENT        9:45    2543.85     39    +0.00304    +2.20%  14:20  TP
@@ -362,10 +362,10 @@
   no stock passed
 
 2025-07-21  INDEX NIFTOILGAS  SELL  index entry 9:45
-  ELECTED: RELIANCE  entry time 9:45  price 1444.50  qty 69  exit 15:15 at 15:15  net +0.95%  charges Rs 59  P&L Rs +950
+  ELECTED: RELIANCE  entry time 9:45  price 1444.50  qty 69  exit TP at 14:00  net +1.32%  charges Rs 59  P&L Rs +1,317
   ALL PASSED (1):
     stock          entry      price    qty   pvt slope  max move     at  result
-    RELIANCE        9:45    1444.50     69  +0.0008346    +1.48%  14:00  15:15
+    RELIANCE        9:45    1444.50     69  +0.0008346    +1.48%  14:00  TP
 
 2025-08-01  INDEX CNXMETAL  SELL  index entry 9:45
   ELECTED: NATIONALUM  entry time 9:45  price 181.74  qty 550  exit 15:15 at 15:15  net +0.48%  charges Rs 59  P&L Rs +477
@@ -387,7 +387,7 @@
     CANBK          10:05     109.36    914   +0.001317    +0.48%  10:35  15:15
 
 2025-08-18  INDEX NIFTYAUTO  BUY  index entry 9:45
-  ELECTED: ASHOKLEY  entry time 9:45  price 130.24  qty 767  exit TP at 10:20  net +1.42%  charges Rs 59  P&L Rs +1,419
+  ELECTED: ASHOKLEY  entry time 9:45  price 130.24  qty 767  exit TP at 10:20  net +1.32%  charges Rs 59  P&L Rs +1,319
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     ASHOKLEY        9:45     130.24    767   +0.003868    +1.91%  11:50  TP
@@ -410,7 +410,7 @@
     TECHM           9:45     768.95    130    +0.00185    +0.10%   9:45  15:15
 
 2025-08-26  INDEX NIFPVTBANK  SELL  index entry 9:45
-  ELECTED: BANDHANBNK  entry time 9:45  price 168.35  qty 594  exit TP at 14:15  net +1.42%  charges Rs 59  P&L Rs +1,421
+  ELECTED: BANDHANBNK  entry time 9:45  price 168.35  qty 594  exit TP at 14:15  net +1.32%  charges Rs 59  P&L Rs +1,321
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     BANDHANBNK      9:45     168.35    594  +0.0009326    +1.97%  14:40  TP
@@ -423,7 +423,7 @@
   no stock passed
 
 2025-09-01  INDEX NFTCONSDUR  BUY  index entry 9:45
-  ELECTED: DIXON  entry time 9:45  price 17146.00  qty 5  exit TP at 13:05  net +1.21%  charges Rs 54  P&L Rs +1,215
+  ELECTED: DIXON  entry time 9:45  price 17146.00  qty 5  exit TP at 12:50  net +1.13%  charges Rs 54  P&L Rs +1,129
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     DIXON           9:45   17146.00      5   +0.002092    +2.65%  15:10  TP
@@ -439,7 +439,7 @@
     M_M            12:30    3557.50     28   +0.001367    +0.57%  13:45  15:15
 
 2025-09-08  INDEX NIFTYAUTO  BUY  index entry 9:45
-  ELECTED: BHARATFORG  entry time 9:45  price 1186.00  qty 84  exit TP at 10:20  net +1.42%  charges Rs 59  P&L Rs +1,415
+  ELECTED: BHARATFORG  entry time 9:45  price 1186.00  qty 84  exit TP at 10:15  net +1.32%  charges Rs 59  P&L Rs +1,316
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     BHARATFORG      9:45    1186.00     84   +0.008216    +2.44%  14:00  TP
@@ -449,20 +449,20 @@
     MOTHERSON      10:20      97.74   1023    +0.00313    +1.63%  14:25  TP
 
 2025-09-10  INDEX NIFTYPSUBANK  BUY  index entry 9:45
-  ELECTED: BANKINDIA  entry time 10:15  price 114.75  qty 871  exit TP at 11:15  net +1.42%  charges Rs 59  P&L Rs +1,420
+  ELECTED: BANKINDIA  entry time 10:15  price 114.75  qty 871  exit TP at 11:15  net +1.32%  charges Rs 59  P&L Rs +1,320
   ALL PASSED (3):
     stock          entry      price    qty   pvt slope  max move     at  result
     BANKINDIA      10:15     114.75    871  +0.0007417    +2.39%  15:10  TP
     PNB            10:15     105.91    944  +0.0001268    +0.92%  12:10  15:15
-    MAHABANK       10:15      53.38   1873  +0.0009047    +1.50%  15:10  15:15
+    MAHABANK       10:15      53.38   1873  +0.0009047    +1.50%  15:10  TP
 
 2025-09-11  INDEX NIFTOILGAS  BUY  index entry 9:45
-  ELECTED: HINDPETRO  entry time 9:45  price 398.90  qty 250  exit TP at 11:00  net +1.42%  charges Rs 59  P&L Rs +1,417
+  ELECTED: HINDPETRO  entry time 9:45  price 398.90  qty 250  exit TP at 10:55  net +1.32%  charges Rs 59  P&L Rs +1,317
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     HINDPETRO       9:45     398.90    250   +0.002189    +1.73%  11:00  TP
     BPCL            9:45     322.85    309   +0.001145    +1.16%  10:50  15:15
-    IOC             9:45     143.33    697   +0.001872    +1.44%  11:30  15:15
+    IOC             9:45     143.33    697   +0.001872    +1.44%  11:30  TP
     PETRONET        9:45     279.55    357   +0.003439    +0.29%   9:45  15:15
     GAIL           10:20     178.89    559   +0.002129    +0.46%  13:20  15:15
 
@@ -497,14 +497,14 @@
     CROMPTON        9:50     291.00    343   +0.001981    +0.03%   9:50  15:15
 
 2025-10-20  INDEX NIFTYPSUBANK  BUY  index entry 9:45
-  ELECTED: INDIANB  entry time 9:45  price 801.80  qty 124  exit TP at 11:30  net +1.41%  charges Rs 59  P&L Rs +1,412
+  ELECTED: INDIANB  entry time 9:45  price 801.80  qty 124  exit TP at 11:30  net +1.31%  charges Rs 59  P&L Rs +1,313
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     INDIANB         9:45     801.80    124   +0.002107    +2.17%  12:05  TP
     BANKINDIA      10:35     127.61    783   +0.001538    +2.22%  13:25  TP
     UNIONBANK      10:50     141.73    705    +0.00147    +0.74%  12:35  15:15
     CANBK          11:55     128.95    775  +0.0008835    +0.39%  12:35  15:15
-    MAHABANK       10:15      59.07   1692   +0.002521    +1.46%  13:55  15:15
+    MAHABANK       10:15      59.07   1692   +0.002521    +1.46%  13:55  TP
 
 2025-10-23  INDEX NIFTYFMCG  BUY  index entry 9:45
   ELECTED: VBL  entry time 9:45  price 469.80  qty 212  exit 15:15 at 15:15  net -1.09%  charges Rs 58  P&L Rs -1,085
@@ -539,7 +539,7 @@
     SAIL            9:45     140.54    711   +0.005639    +1.89%  10:15  TP
 
 2025-10-31  INDEX NIFTYPSUBANK  BUY  index entry 9:45
-  ELECTED: CANBK  entry time 9:45  price 135.44  qty 738  exit TP at 11:35  net +1.42%  charges Rs 59  P&L Rs +1,420
+  ELECTED: CANBK  entry time 9:45  price 135.44  qty 738  exit TP at 11:30  net +1.32%  charges Rs 59  P&L Rs +1,320
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     CANBK           9:45     135.44    738   +0.003153    +2.29%  12:55  TP
@@ -562,10 +562,10 @@
     PNB             9:45     124.12    805   +0.002101    +0.59%  10:20  15:15
 
 2025-11-19  INDEX NIFTYIT  BUY  index entry 9:45
-  ELECTED: PERSISTENT  entry time 9:45  price 6249.00  qty 16  exit 15:15 at 15:15  net +1.12%  charges Rs 59  P&L Rs +1,121
+  ELECTED: PERSISTENT  entry time 9:45  price 6249.00  qty 16  exit TP at 15:05  net +1.32%  charges Rs 59  P&L Rs +1,321
   ALL PASSED (4):
     stock          entry      price    qty   pvt slope  max move     at  result
-    PERSISTENT      9:45    6249.00     16   +0.002917    +1.49%  15:00  15:15
+    PERSISTENT      9:45    6249.00     16   +0.002917    +1.49%  15:00  TP
     LTM             9:45    5882.00     17     +0.0017    +2.67%  13:10  TP
     COFORGE         9:45    1816.50     55   +0.002934    +2.28%  14:50  TP
     MPHASIS        10:15    2710.00     36   +0.002124    +0.59%  12:20  15:15
@@ -592,7 +592,14 @@
     UNIONBANK       9:50     155.10    644   +4.66e-05    +0.51%  10:15  15:15
 
 2025-12-08  INDEX CNXREALTY  SELL  index entry 9:45
-  no stock passed
+  ELECTED: GODREJPROP  entry time 9:45  price 2033.70  qty 49  exit TP at 11:00  net +1.32%  charges Rs 59  P&L Rs +1,317
+  ALL PASSED (5):
+    stock          entry      price    qty   pvt slope  max move     at  result
+    GODREJPROP      9:45    2033.70     49   +0.002851    +4.11%  14:35  TP
+    LODHA           9:45    1099.60     90  +0.0008871    +3.04%  14:45  TP
+    PRESTIGE        9:55    1649.70     60  +0.0007281    +3.33%  14:40  TP
+    DLF            10:00     706.25    141  +0.0008611    +2.95%  14:55  TP
+    OBEROIRLTY     12:00    1632.50     61  +0.0006169    +2.29%  13:30  TP
 
 2025-12-09  INDEX NIFTYAUTO  SELL  index entry 9:45
   ELECTED: TVSMOTOR  entry time 9:45  price 3563.40  qty 28  exit 15:15 at 15:15  net -1.44%  charges Rs 59  P&L Rs -1,442
@@ -604,10 +611,10 @@
     TMPV           11:50     344.95    289   +0.001333    +0.22%  15:10  15:15
 
 2025-12-12  INDEX CNXMETAL  BUY  index entry 9:45
-  ELECTED: TATASTEEL  entry time 9:45  price 169.56  qty 589  exit 15:15 at 15:15  net +1.29%  charges Rs 59  P&L Rs +1,287
+  ELECTED: TATASTEEL  entry time 9:45  price 169.56  qty 589  exit TP at 15:05  net +1.32%  charges Rs 59  P&L Rs +1,319
   ALL PASSED (4):
     stock          entry      price    qty   pvt slope  max move     at  result
-    TATASTEEL       9:45     169.56    589   +0.001526    +1.41%  15:00  15:15
+    TATASTEEL       9:45     169.56    589   +0.001526    +1.41%  15:00  TP
     JINDALSTEL      9:45    1029.00     97   +0.002722    +0.24%  14:05  15:15
     JSWSTEEL        9:45    1118.50     89   +0.001523    +0.92%  13:10  15:15
     NMDC           11:40      76.55   1306   +0.001601    +1.96%  13:40  TP
@@ -632,10 +639,15 @@
     LTTS            9:45    4355.00     22   +0.002841    +0.64%   9:55  15:15
 
 2026-01-13  INDEX CNXREALTY  SELL  index entry 9:45
-  no stock passed
+  ELECTED: GODREJPROP  entry time 9:45  price 1890.80  qty 52  exit TP at 14:25  net +1.30%  charges Rs 58  P&L Rs +1,299
+  ALL PASSED (3):
+    stock          entry      price    qty   pvt slope  max move     at  result
+    GODREJPROP      9:45    1890.80     52   +0.003343    +1.73%  14:30  TP
+    DLF            13:00     647.55    154   +0.002547    +1.00%  14:10  15:15
+    OBEROIRLTY     14:10    1634.30     61   +0.003523    +0.32%  14:10  15:15
 
 2026-01-14  INDEX CNXMETAL  BUY  index entry 9:45
-  ELECTED: NATIONALUM  entry time 9:45  price 363.40  qty 275  exit TP at 11:05  net +1.42%  charges Rs 59  P&L Rs +1,420
+  ELECTED: NATIONALUM  entry time 9:45  price 363.40  qty 275  exit TP at 10:55  net +1.32%  charges Rs 59  P&L Rs +1,320
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     NATIONALUM      9:45     363.40    275   +0.004494    +2.99%  15:10  TP
@@ -655,7 +667,7 @@
     CANBK           9:50     156.31    639  +0.0002156    +0.81%  11:35  15:15
 
 2026-01-19  INDEX CNXMEDIA  SELL  index entry 9:45
-  ELECTED: PFOCUS  entry time 9:45  price 228.65  qty 437  exit TP at 10:45  net +1.42%  charges Rs 59  P&L Rs +1,420
+  ELECTED: PFOCUS  entry time 9:45  price 228.65  qty 437  exit TP at 10:40  net +1.32%  charges Rs 59  P&L Rs +1,320
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     PFOCUS          9:45     228.65    437   +0.004373    +5.29%  15:10  TP
@@ -665,10 +677,17 @@
     PVRINOX        11:40    1000.50     99   +0.002367    +0.49%  15:10  15:15
 
 2026-01-20  INDEX CNXREALTY  SELL  index entry 9:45
-  no stock passed
+  ELECTED: LODHA  entry time 9:45  price 1017.00  qty 98  exit TP at 12:10  net +1.32%  charges Rs 59  P&L Rs +1,317
+  ALL PASSED (5):
+    stock          entry      price    qty   pvt slope  max move     at  result
+    LODHA           9:45    1017.00     98   +0.002095    +3.56%  15:10  TP
+    DLF             9:45     633.50    157   +0.001828    +3.24%  15:10  TP
+    GODREJPROP      9:55    1766.50     56  +7.069e-06    +3.91%  15:10  TP
+    PHOENIXLTD     11:00    1820.30     54  +0.0004096    +2.02%  15:10  TP
+    PRESTIGE        9:45    1460.20     68   +0.002738    +3.72%  14:20  TP
 
 2026-01-21  INDEX NIFTYIT  SELL  index entry 9:45
-  ELECTED: COFORGE  entry time 9:45  price 1618.70  qty 61  exit TP at 11:00  net +1.40%  charges Rs 58  P&L Rs +1,403
+  ELECTED: COFORGE  entry time 9:45  price 1618.70  qty 61  exit TP at 11:00  net +1.30%  charges Rs 58  P&L Rs +1,304
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     COFORGE         9:45    1618.70     61   +0.005249    +1.59%  10:55  TP
@@ -695,17 +714,17 @@
     LAURUSLABS     12:25     985.00    101   +0.003927    +1.94%  14:55  TP
 
 2026-02-04  INDEX NFTCONSDUR  BUY  index entry 9:45
-  ELECTED: HAVELLS  entry time 9:45  price 1339.30  qty 74  exit 15:15 at 15:15  net +0.34%  charges Rs 59  P&L Rs +343
+  ELECTED: HAVELLS  entry time 9:45  price 1339.30  qty 74  exit TP at 10:20  net +1.31%  charges Rs 59  P&L Rs +1,309
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
-    HAVELLS         9:45    1339.30     74   +0.002163    +1.46%  10:15  15:15
+    HAVELLS         9:45    1339.30     74   +0.002163    +1.46%  10:15  TP
     DIXON           9:50   11415.00      8   +0.005687    +2.58%  14:30  TP
-    VOLTAS          9:50    1405.00     71   +0.005108    +1.44%  15:00  15:15
+    VOLTAS          9:50    1405.00     71   +0.005108    +1.44%  15:00  TP
     WHIRLPOOL      10:00     803.10    124   +0.002602    +0.22%  10:00  15:15
     AMBER          10:15    6377.00     15   +0.002391    +0.71%  10:45  15:15
 
 2026-02-10  INDEX CNXMEDIA  BUY  index entry 9:45
-  ELECTED: SUNTV  entry time 9:45  price 586.60  qty 170  exit TP at 10:40  net +1.42%  charges Rs 59  P&L Rs +1,417
+  ELECTED: SUNTV  entry time 9:45  price 586.60  qty 170  exit TP at 10:40  net +1.32%  charges Rs 59  P&L Rs +1,317
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     SUNTV           9:45     586.60    170   +0.005592    +5.51%  13:20  TP
@@ -725,7 +744,7 @@
     EICHERMOT      14:35    7764.00     12    +0.00218    +0.21%  14:35  15:15
 
 2026-02-12  INDEX NIFTYIT  SELL  index entry 9:45
-  ELECTED: INTELLECT  entry time 9:45  price 710.20  qty 140  exit TP at 10:20  net +1.41%  charges Rs 59  P&L Rs +1,413
+  ELECTED: INTELLECT  entry time 9:45  price 710.20  qty 140  exit TP at 10:20  net +1.31%  charges Rs 59  P&L Rs +1,314
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     INTELLECT       9:45     710.20    140   +0.005741    +1.68%  10:15  TP
@@ -745,7 +764,14 @@
     COFORGE         9:45    1351.50     73   +0.002424    +0.92%  10:05  15:15
 
 2026-02-24  INDEX CNXREALTY  SELL  index entry 9:45
-  no stock passed
+  ELECTED: PRESTIGE  entry time 9:45  price 1459.70  qty 68  exit TP at 12:25  net +1.31%  charges Rs 58  P&L Rs +1,311
+  ALL PASSED (5):
+    stock          entry      price    qty   pvt slope  max move     at  result
+    PRESTIGE        9:45    1459.70     68   +0.001787    +3.51%  14:30  TP
+    LODHA           9:45    1059.05     94   +0.001757    +3.25%  13:50  TP
+    PHOENIXLTD      9:45    1690.40     59   +0.002748    +1.38%  14:10  15:15
+    GODREJPROP     12:05    1792.30     55   +0.001636    +2.42%  14:30  TP
+    DLF            10:15     621.45    160  +0.0003781    +2.11%  14:30  TP
 
 2026-03-17  INDEX NIFTYIT  SELL  index entry 9:45
   ELECTED: PERSISTENT  entry time 10:35  price 4514.40  qty 22  exit 15:15 at 15:15  net -0.52%  charges Rs 59  P&L Rs -516
@@ -754,7 +780,7 @@
     PERSISTENT     10:35    4514.40     22   +0.005714    +0.39%  12:20  15:15
 
 2026-03-23  INDEX NFTCONSDUR  SELL  index entry 9:45
-  ELECTED: KAJARIACER  entry time 10:00  price 897.00  qty 111  exit TP at 11:45  net +1.41%  charges Rs 59  P&L Rs +1,415
+  ELECTED: KAJARIACER  entry time 10:00  price 897.00  qty 111  exit TP at 11:30  net +1.32%  charges Rs 59  P&L Rs +1,315
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     KAJARIACER     10:00     897.00    111   +0.001176    +2.16%  11:40  TP
@@ -764,7 +790,7 @@
     LGEINDIA       10:00    1503.90     66   +0.002281    +2.20%  10:50  TP
 
 2026-04-06  INDEX NIFTOILGAS  SELL  index entry 9:45
-  ELECTED: RELIANCE  entry time 9:45  price 1316.80  qty 75  exit TP at 11:05  net +1.40%  charges Rs 58  P&L Rs +1,403
+  ELECTED: RELIANCE  entry time 9:45  price 1316.80  qty 75  exit TP at 11:05  net +1.30%  charges Rs 58  P&L Rs +1,305
   ALL PASSED (2):
     stock          entry      price    qty   pvt slope  max move     at  result
     RELIANCE        9:45    1316.80     75   +0.002807    +2.04%  12:35  TP
@@ -805,7 +831,7 @@
     SAREGAMA       10:00     346.90    288   +0.002452    +0.17%  10:10  15:15
 
 2026-04-23  INDEX NIFTYPHARMA  BUY  index entry 9:45
-  ELECTED: PPLPHARMA  entry time 9:45  price 163.60  qty 611  exit TP at 10:45  net +1.42%  charges Rs 59  P&L Rs +1,420
+  ELECTED: PPLPHARMA  entry time 9:45  price 163.60  qty 611  exit TP at 10:30  net +1.32%  charges Rs 59  P&L Rs +1,320
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     PPLPHARMA       9:45     163.60    611    +0.01341    +3.00%  10:45  TP
@@ -815,7 +841,7 @@
     DRREDDY         9:45    1287.90     77   +0.005058    +5.36%  14:05  TP
 
 2026-04-24  INDEX NIFTYIT  SELL  index entry 9:45
-  ELECTED: CYIENT  entry time 9:45  price 896.30  qty 111  exit TP at 11:00  net +1.41%  charges Rs 59  P&L Rs +1,414
+  ELECTED: CYIENT  entry time 9:45  price 896.30  qty 111  exit TP at 11:00  net +1.31%  charges Rs 59  P&L Rs +1,314
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     CYIENT          9:45     896.30    111   +0.005424    +3.26%  11:50  TP
@@ -825,7 +851,7 @@
     MPHASIS         9:45    2220.30     45   +0.004824    +3.95%  14:00  TP
 
 2026-04-27  INDEX NIFTYPHARMA  BUY  index entry 9:45
-  ELECTED: SUNPHARMA  entry time 9:45  price 1728.00  qty 57  exit TP at 10:30  net +1.40%  charges Rs 59  P&L Rs +1,399
+  ELECTED: SUNPHARMA  entry time 9:45  price 1728.00  qty 57  exit TP at 10:30  net +1.30%  charges Rs 59  P&L Rs +1,301
   ALL PASSED (2):
     stock          entry      price    qty   pvt slope  max move     at  result
     SUNPHARMA       9:45    1728.00     57   +0.006164    +2.24%  10:25  TP
@@ -837,7 +863,7 @@
     stock          entry      price    qty   pvt slope  max move     at  result
     LUPIN           9:45    2336.20     42   +0.002763    +1.10%  11:20  15:15
     GLAND           9:50    1789.90     55    +0.00274    +2.10%  12:05  TP
-    LAURUSLABS     10:05    1147.80     87    +0.00309    +2.01%  14:45  TP
+    LAURUSLABS     10:05    1147.80     87    +0.00309    +2.01%  14:45  TP (gap)
 
 2026-05-07  INDEX NIFTYAUTO  BUY  index entry 9:45
   ELECTED: TVSMOTOR  entry time 9:45  price 3709.90  qty 26  exit 15:15 at 15:15  net -0.14%  charges Rs 58  P&L Rs -142
@@ -859,7 +885,13 @@
     IOC             9:45     140.73    710   +0.001511    +0.31%  15:10  15:15
 
 2026-05-12  INDEX CNXREALTY  SELL  index entry 9:45
-  no stock passed
+  ELECTED: LODHA  entry time 9:45  price 905.75  qty 110  exit TP at 14:00  net +1.32%  charges Rs 59  P&L Rs +1,316
+  ALL PASSED (4):
+    stock          entry      price    qty   pvt slope  max move     at  result
+    LODHA           9:45     905.75    110   +0.002136    +3.19%  15:10  TP
+    GODREJPROP      9:45    1761.60     56   +0.002562    +2.93%  15:10  TP
+    PHOENIXLTD      9:45    1776.70     56   +0.002805    +3.03%  15:00  TP
+    DLF             9:45     580.90    172   +0.001894    +2.20%  15:10  TP
 
 2026-05-14  INDEX NIFTYIT  SELL  index entry 9:45
   ELECTED: INTELLECT  entry time 9:45  price 686.95  qty 145  exit 15:15 at 15:15  net -0.95%  charges Rs 59  P&L Rs -949
@@ -872,7 +904,7 @@
     PERSISTENT      9:45    4694.60     21   +0.004649    +2.51%  12:55  TP
 
 2026-05-15  INDEX NIFTOILGAS  SELL  index entry 9:45
-  ELECTED: BPCL  entry time 9:45  price 289.05  qty 345  exit TP at 11:20  net +1.42%  charges Rs 59  P&L Rs +1,417
+  ELECTED: BPCL  entry time 9:45  price 289.05  qty 345  exit TP at 11:20  net +1.32%  charges Rs 59  P&L Rs +1,318
   ALL PASSED (4):
     stock          entry      price    qty   pvt slope  max move     at  result
     BPCL            9:45     289.05    345   +0.002042    +1.82%  11:30  TP
@@ -907,17 +939,21 @@
     INTELLECT      10:55     746.60    133   +0.002182    +0.16%  12:20  15:15
 
 2026-06-02  INDEX NIFTYIT  BUY  index entry 9:45
-  ELECTED: HEXT  entry time 9:45  price 539.40  qty 185  exit TP at 10:10  net +1.42%  charges Rs 59  P&L Rs +1,418
+  ELECTED: HEXT  entry time 9:45  price 539.40  qty 185  exit TP at 10:10  net +1.32%  charges Rs 59  P&L Rs +1,318
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     HEXT            9:45     539.40    185     +0.0115    +2.14%  10:05  TP
     LTTS            9:50    3503.30     28   +0.006546    +1.30%  10:25  15:15
     AFFLE          10:30    1481.90     67   +0.002978    +1.22%  13:30  15:15
-    HCLTECH        10:25    1238.80     80   +0.002287    +1.45%  10:40  15:15
+    HCLTECH        10:25    1238.80     80   +0.002287    +1.45%  10:40  TP
     LTM            13:55    4335.00     23   +0.003737    +0.27%  14:55  15:15
 
 2026-06-03  INDEX CNXREALTY  SELL  index entry 9:45
-  no stock passed
+  ELECTED: PRESTIGE  entry time 10:00  price 1340.30  qty 74  exit 15:15 at 15:15  net -0.13%  charges Rs 59  P&L Rs -130
+  ALL PASSED (2):
+    stock          entry      price    qty   pvt slope  max move     at  result
+    PRESTIGE       10:00    1340.30     74   +0.003837    +0.22%  12:05  15:15
+    GODREJPROP     12:05    1670.00     59   +0.001897    +0.01%  12:05  15:15
 
 2026-06-05  INDEX CNXMEDIA  BUY  index entry 9:45
   ELECTED: SAREGAMA  entry time 9:45  price 470.85  qty 212  exit SL at 10:40  net -3.07%  charges Rs 58  P&L Rs -3,072
@@ -930,7 +966,7 @@
     ZEEL           10:35     113.07    884    +0.00503    +0.29%  11:00  SL
 
 2026-06-15  INDEX NIFTYAUTO  BUY  index entry 9:45
-  ELECTED: EICHERMOT  entry time 9:45  price 7507.50  qty 13  exit TP at 13:25  net +1.39%  charges Rs 58  P&L Rs +1,386
+  ELECTED: EICHERMOT  entry time 9:45  price 7507.50  qty 13  exit TP at 13:25  net +1.29%  charges Rs 58  P&L Rs +1,288
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     EICHERMOT       9:45    7507.50     13   +0.003006    +1.72%  13:25  TP
@@ -949,16 +985,16 @@
     NATIONALUM      9:45     363.80    274    +0.00135    +1.65%  13:00  TP
 
 2026-06-17  INDEX NFTCONSDUR  BUY  index entry 9:45
-  ELECTED: DIXON  entry time 9:45  price 12689.00  qty 7  exit TP at 11:05  net +1.26%  charges Rs 55  P&L Rs +1,259
+  ELECTED: DIXON  entry time 9:45  price 12689.00  qty 7  exit TP at 10:45  net +1.17%  charges Rs 55  P&L Rs +1,170
   ALL PASSED (4):
     stock          entry      price    qty   pvt slope  max move     at  result
     DIXON           9:45   12689.00      7   +0.003521    +1.55%  11:00  TP
     BLUESTARCO      9:45    1676.50     59   +0.003727    +1.93%  12:50  TP
     VOLTAS          9:45    1371.90     72   +0.004334    +0.69%  11:10  15:15
-    CROMPTON        9:45     271.70    368   +0.002792    +1.91%  13:25  TP (gap)
+    CROMPTON        9:45     271.70    368   +0.002792    +1.91%  13:25  TP
 
 2026-06-23  INDEX NIFTYPHARMA  BUY  index entry 9:45
-  ELECTED: PPLPHARMA  entry time 9:45  price 172.29  qty 580  exit TP at 10:00  net +1.42%  charges Rs 59  P&L Rs +1,420
+  ELECTED: PPLPHARMA  entry time 9:45  price 172.29  qty 580  exit TP at 10:00  net +1.32%  charges Rs 59  P&L Rs +1,320
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     PPLPHARMA       9:45     172.29    580    +0.01364    +1.83%  10:00  TP
@@ -1014,7 +1050,7 @@
     TIPSMUSIC       9:45     725.45    137    +0.01017    +2.01%   9:45  TP
 
 2026-07-22  INDEX NIFPVTBANK  SELL  index entry 9:45
-  ELECTED: RBLBANK  entry time 9:45  price 360.55  qty 277  exit TP at 12:05  net +1.42%  charges Rs 59  P&L Rs +1,419
+  ELECTED: RBLBANK  entry time 9:45  price 360.55  qty 277  exit TP at 12:05  net +1.32%  charges Rs 59  P&L Rs +1,320
   ALL PASSED (4):
     stock          entry      price    qty   pvt slope  max move     at  result
     RBLBANK         9:45     360.55    277   +0.002505    +1.96%  15:00  TP
@@ -1023,7 +1059,13 @@
     BANDHANBNK     11:35     176.10    567    +0.01437    +3.62%  12:05  TP
 
 2026-07-23  INDEX CNXREALTY  SELL  index entry 9:45
-  no stock passed
+  ELECTED: OBEROIRLTY  entry time 9:45  price 1812.40  qty 55  exit 15:15 at 15:15  net -0.31%  charges Rs 59  P&L Rs -310
+  ALL PASSED (4):
+    stock          entry      price    qty   pvt slope  max move     at  result
+    OBEROIRLTY      9:45    1812.40     55   +0.002689    +0.00%      -  15:15
+    PRESTIGE        9:45    1641.70     60   +0.001681    +1.32%  14:50  15:15
+    PHOENIXLTD      9:45    2029.20     49   +0.001761    +0.01%   9:45  15:15
+    GODREJPROP      9:45    2051.30     48  +0.0001842    +1.07%  14:55  15:15
 
 2026-07-24  INDEX CNXMETAL  SELL  index entry 9:45
   ELECTED: TATASTEEL  entry time 9:45  price 181.85  qty 549  exit 15:15 at 15:15  net -0.57%  charges Rs 59  P&L Rs -567
@@ -1033,7 +1075,7 @@
     SAIL           11:05     158.15    632  +0.0006818    +0.05%  11:05  15:15
 
 2026-07-28  INDEX NIFTYIT  BUY  index entry 9:45
-  ELECTED: HEXT  entry time 9:45  price 597.45  qty 167  exit TP at 9:55  net +1.42%  charges Rs 59  P&L Rs +1,417
+  ELECTED: HEXT  entry time 9:45  price 597.45  qty 167  exit TP at 9:55  net +1.32%  charges Rs 59  P&L Rs +1,318
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     HEXT            9:45     597.45    167   +0.006916    +3.72%  10:10  TP
@@ -1071,7 +1113,7 @@
     INDIANB         9:45     895.65    111   +0.003889    +0.22%  10:20  15:15
 
 2026-08-14  INDEX CNXMETAL  SELL  index entry 9:45
-  ELECTED: HINDCOPPER  entry time 9:45  price 529.85  qty 188  exit TP at 10:35  net +1.42%  charges Rs 59  P&L Rs +1,416
+  ELECTED: HINDCOPPER  entry time 9:45  price 529.85  qty 188  exit TP at 10:35  net +1.32%  charges Rs 59  P&L Rs +1,316
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     HINDCOPPER      9:45     529.85    188   +0.003086    +2.77%  10:40  TP
@@ -1090,7 +1132,11 @@
     SAREGAMA       10:20     477.85    209    +0.00199    +0.18%  10:35  15:15
 
 2026-09-01  INDEX CNXREALTY  SELL  index entry 9:45
-  no stock passed
+  ELECTED: PHOENIXLTD  entry time 10:05  price 1870.50  qty 53  exit 15:15 at 15:15  net -0.80%  charges Rs 59  P&L Rs -805
+  ALL PASSED (2):
+    stock          entry      price    qty   pvt slope  max move     at  result
+    PHOENIXLTD     10:05    1870.50     53   +0.000617    +0.11%  10:05  15:15
+    LODHA           9:45    1188.50     84   +0.002295    +0.72%   9:55  15:15
 
 2026-09-07  INDEX NIFTYIT  SELL  index entry 9:45
   ELECTED: OFSS  entry time 11:10  price 11739.00  qty 8  exit 15:15 at 15:15  net +0.20%  charges Rs 57  P&L Rs +197
@@ -1102,7 +1148,14 @@
     LTM             9:45    4415.90     22   +0.004196    +0.25%   9:45  15:15
 
 2026-09-11  INDEX CNXREALTY  SELL  index entry 9:45
-  no stock passed
+  ELECTED: GODREJPROP  entry time 9:45  price 1766.20  qty 56  exit TP at 10:05  net +1.31%  charges Rs 58  P&L Rs +1,307
+  ALL PASSED (5):
+    stock          entry      price    qty   pvt slope  max move     at  result
+    GODREJPROP      9:45    1766.20     56   +0.003225    +2.67%  13:55  TP
+    LODHA           9:45    1104.50     90   +0.002507    +2.63%  10:55  TP
+    PRESTIGE        9:45    1475.50     67   +0.004164    +0.56%   9:55  15:15
+    OBEROIRLTY      9:45    1728.60     57   +0.002022    +0.80%  10:05  15:15
+    PHOENIXLTD      9:45    1834.30     54   +0.002335    +0.13%   9:55  SL
 
 2026-09-16  INDEX NIFTYPHARMA  SELL  index entry 9:45
   ELECTED: LAURUSLABS  entry time 9:45  price 1869.60  qty 53  exit 15:15 at 15:15  net -1.78%  charges Rs 59  P&L Rs -1,780
@@ -1115,7 +1168,7 @@
     ZYDUSLIFE       9:45    1087.60     91   +0.003377    +0.15%   9:45  15:15
 
 2026-09-21  INDEX NIFTYPHARMA  BUY  index entry 9:45
-  ELECTED: MANKIND  entry time 9:45  price 2384.90  qty 41  exit TP at 10:50  net +1.39%  charges Rs 58  P&L Rs +1,389
+  ELECTED: MANKIND  entry time 9:45  price 2384.90  qty 41  exit TP at 10:50  net +1.29%  charges Rs 58  P&L Rs +1,291
   ALL PASSED (4):
     stock          entry      price    qty   pvt slope  max move     at  result
     MANKIND         9:45    2384.90     41   +0.005288    +2.81%  12:20  TP
@@ -1124,7 +1177,7 @@
     BIOCON          9:45     392.50    254   +0.005278    +0.93%  15:10  15:15
 
 2026-09-28  INDEX NIFPVTBANK  SELL  index entry 9:45
-  ELECTED: IDFCFIRSTB  entry time 9:45  price 81.71  qty 1223  exit TP at 15:15  net +1.42%  charges Rs 59  P&L Rs +1,420
+  ELECTED: IDFCFIRSTB  entry time 9:45  price 81.71  qty 1223  exit TP at 15:00  net +1.32%  charges Rs 59  P&L Rs +1,320
   ALL PASSED (4):
     stock          entry      price    qty   pvt slope  max move     at  result
     IDFCFIRSTB      9:45      81.71   1223   +0.001203    +1.54%  15:10  TP
@@ -1133,7 +1186,7 @@
     INDUSINDBK     10:45     893.90    111   +0.000787    +0.50%  11:10  15:15
 
 2026-09-30  INDEX NFTHEALTHC  SELL  index entry 9:45
-  ELECTED: FORTIS  entry time 9:45  price 777.40  qty 128  exit TP at 14:05  net +1.41%  charges Rs 59  P&L Rs +1,414
+  ELECTED: FORTIS  entry time 9:45  price 777.40  qty 128  exit TP at 14:05  net +1.31%  charges Rs 59  P&L Rs +1,315
   ALL PASSED (4):
     stock          entry      price    qty   pvt slope  max move     at  result
     FORTIS          9:45     777.40    128    +0.01225    +2.57%  14:40  TP
@@ -1142,7 +1195,14 @@
     APOLLOHOSP      9:45    8201.00     12    +0.01019    +1.80%  15:10  TP
 
 2026-10-08  INDEX CNXREALTY  SELL  index entry 9:45
-  no stock passed
+  ELECTED: PHOENIXLTD  entry time 9:45  price 1807.50  qty 55  exit TP at 15:15  net +1.31%  charges Rs 59  P&L Rs +1,313
+  ALL PASSED (5):
+    stock          entry      price    qty   pvt slope  max move     at  result
+    PHOENIXLTD      9:45    1807.50     55   +0.002011    +1.52%  15:10  TP
+    DLF             9:45     643.30    155  +0.0006307    +1.42%  15:05  TP
+    OBEROIRLTY      9:45    1704.10     58  +0.0002795    +1.95%  14:45  TP
+    GODREJPROP      9:45    1552.00     64  +0.0008972    +1.42%  14:05  TP
+    PRESTIGE        9:45    1405.60     71  +0.0004164    +1.12%  14:10  15:15
 
 2026-10-09  INDEX NIFPVTBANK  BUY  index entry 9:45
   ELECTED: FEDERALBNK  entry time 9:45  price 326.50  qty 306  exit 15:15 at 15:15  net +0.81%  charges Rs 59  P&L Rs +808
@@ -1153,7 +1213,7 @@
     RBLBANK        12:10     417.10    239   +0.001663    +0.54%  14:15  15:15
 
 2026-10-13  INDEX NIFTYIT  BUY  index entry 9:45
-  ELECTED: TECHM  entry time 9:50  price 757.15  qty 132  exit TP at 11:40  net +1.42%  charges Rs 59  P&L Rs +1,420
+  ELECTED: TECHM  entry time 9:50  price 757.15  qty 132  exit TP at 11:40  net +1.32%  charges Rs 59  P&L Rs +1,320
   ALL PASSED (3):
     stock          entry      price    qty   pvt slope  max move     at  result
     TECHM           9:50     757.15    132   +0.002594    +1.82%  14:55  TP
@@ -1161,7 +1221,7 @@
     TCS             9:50    2234.60     44    +0.00486    +1.40%  15:10  15:15
 
 2026-10-16  INDEX NIFTYIT  BUY  index entry 9:45
-  ELECTED: WIPRO  entry time 9:45  price 181.10  qty 552  exit TP at 10:20  net +1.42%  charges Rs 59  P&L Rs +1,420
+  ELECTED: WIPRO  entry time 9:45  price 181.10  qty 552  exit TP at 10:20  net +1.32%  charges Rs 59  P&L Rs +1,320
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     WIPRO           9:45     181.10    552   +0.003546    +2.53%  15:10  TP
@@ -1188,17 +1248,17 @@
     LTTS            9:45    4107.00     24   +0.006046    +0.00%      -  SL
 
 2026-10-23  INDEX NFTCONSDUR  SELL  index entry 9:45
-  ELECTED: HAVELLS  entry time 9:45  price 1032.90  qty 96  exit TP at 10:55  net +1.41%  charges Rs 58  P&L Rs +1,409
+  ELECTED: HAVELLS  entry time 9:45  price 1032.90  qty 96  exit TP at 9:55  net +1.31%  charges Rs 58  P&L Rs +1,310
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     HAVELLS         9:45    1032.90     96   +0.006291    +2.91%  11:55  TP
     KALYANKJIL      9:45     516.05    193   +0.002421    +3.02%  12:50  TP
     PGEL            9:45     476.70    209   +0.003859    +3.19%  13:15  TP
     AMBER           9:45    6079.00     16   +0.003735    +2.76%  11:55  TP
-    BLUESTARCO     10:55    1509.50     66   +0.002896    +1.46%  13:15  15:15
+    BLUESTARCO     10:55    1509.50     66   +0.002896    +1.46%  13:15  TP
 
 2026-10-27  INDEX NIFTYPHARMA  BUY  index entry 9:45
-  ELECTED: DIVISLAB  entry time 9:45  price 9305.50  qty 10  exit TP at 13:00  net +1.32%  charges Rs 57  P&L Rs +1,320
+  ELECTED: DIVISLAB  entry time 9:45  price 9305.50  qty 10  exit TP at 13:00  net +1.23%  charges Rs 57  P&L Rs +1,227
   ALL PASSED (4):
     stock          entry      price    qty   pvt slope  max move     at  result
     DIVISLAB        9:45    9305.50     10   +0.004202    +1.99%  14:55  TP
@@ -1207,17 +1267,17 @@
     MANKIND         9:45    2481.10     40   +0.003382    +1.96%  13:55  TP
 
 2026-11-03  INDEX NIFTYFMCG  BUY  index entry 9:45
-  ELECTED: GODFRYPHLP  entry time 9:45  price 1775.00  qty 56  exit TP at 10:00  net +1.41%  charges Rs 59  P&L Rs +1,412
+  ELECTED: GODFRYPHLP  entry time 9:45  price 1775.00  qty 56  exit TP at 10:00  net +1.31%  charges Rs 59  P&L Rs +1,313
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     GODFRYPHLP      9:45    1775.00     56   +0.006978    +2.22%  10:15  TP
     HINDUNILVR      9:45    1936.80     51   +0.001462    +0.88%   9:55  15:15
     MARICO         10:20     861.80    116   +0.001028    +1.24%  15:05  15:15
     BRITANNIA      10:35    4792.40     20   +0.001591    +2.62%  15:10  TP
-    NESTLEIND      13:20    1224.00     81  +0.0008324    +1.47%  15:10  15:15
+    NESTLEIND      13:20    1224.00     81  +0.0008324    +1.47%  15:10  TP
 
 2026-11-05  INDEX NIFTYAUTO  BUY  index entry 9:45
-  ELECTED: ASHOKLEY  entry time 9:45  price 167.47  qty 597  exit TP at 10:35  net +1.42%  charges Rs 59  P&L Rs +1,420
+  ELECTED: ASHOKLEY  entry time 9:45  price 167.47  qty 597  exit TP at 10:35  net +1.32%  charges Rs 59  P&L Rs +1,320
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     ASHOKLEY        9:45     167.47    597   +0.003417    +2.67%  10:35  TP
@@ -1235,7 +1295,7 @@
     KALYANKJIL     10:05     704.50    141   +0.001374    +1.77%  15:10  TP
 
 2026-11-16  INDEX NFTHEALTHC  BUY  index entry 9:45
-  ELECTED: MAXHEALTH  entry time 9:45  price 982.60  qty 101  exit TP at 10:45  net +1.41%  charges Rs 59  P&L Rs +1,410
+  ELECTED: MAXHEALTH  entry time 9:45  price 982.60  qty 101  exit TP at 10:25  net +1.31%  charges Rs 59  P&L Rs +1,311
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     MAXHEALTH       9:45     982.60    101   +0.006568    +2.58%  13:35  TP
@@ -1254,7 +1314,7 @@
     CENTRALBK       9:50      32.72   3056   +0.001954    +1.01%  10:15  15:15
 
 2026-11-18  INDEX CNXMETAL  SELL  index entry 9:45
-  ELECTED: SAIL  entry time 9:45  price 166.06  qty 602  exit TP at 11:50  net +1.42%  charges Rs 59  P&L Rs +1,421
+  ELECTED: SAIL  entry time 9:45  price 166.06  qty 602  exit TP at 11:50  net +1.32%  charges Rs 59  P&L Rs +1,321
   ALL PASSED (5):
     stock          entry      price    qty   pvt slope  max move     at  result
     SAIL            9:45     166.06    602   +0.002603    +2.43%  15:10  TP
@@ -1264,14 +1324,14 @@
     VEDL           12:55     248.31    402   +0.001901    +1.33%  15:10  15:15
 
 2026-11-23  INDEX CNXMETAL  SELL  index entry 9:45
-  ELECTED: TATASTEEL  entry time 9:50  price 168.74  qty 592  exit TP at 10:45  net +1.42%  charges Rs 59  P&L Rs +1,420
+  ELECTED: TATASTEEL  entry time 9:50  price 168.74  qty 592  exit TP at 10:40  net +1.32%  charges Rs 59  P&L Rs +1,320
   ALL PASSED (2):
     stock          entry      price    qty   pvt slope  max move     at  result
     TATASTEEL       9:50     168.74    592  +0.0008485    +4.88%  13:00  TP
     APLAPOLLO      11:05    1770.70     56    +0.02273    +6.82%  15:10  TP
 
 2026-11-25  INDEX CNXMEDIA  SELL  index entry 9:45
-  ELECTED: SUNTV  entry time 9:45  price 649.25  qty 154  exit TP at 10:05  net +1.42%  charges Rs 59  P&L Rs +1,421
+  ELECTED: SUNTV  entry time 9:45  price 649.25  qty 154  exit TP at 10:05  net +1.32%  charges Rs 59  P&L Rs +1,321
   ALL PASSED (4):
     stock          entry      price    qty   pvt slope  max move     at  result
     SUNTV           9:45     649.25    154   +0.007753    +5.52%  15:05  TP
@@ -1279,28 +1339,28 @@
     PFOCUS         11:05     230.35    434   +0.004152    +0.04%  11:05  SL
     SAREGAMA        9:45     615.45    162   +0.003771    +1.40%  10:35  15:15
 
-SL 3.0%  TP 1.5%  PVT slope per_volume  top N 5
+SL 3.0%  TP 1.4%  PVT slope per_volume  top N 5
 
 ===== ALL TRADES =====
-Trades                     130
-Win rate                 68.5%
-Avg net/trade          +0.476%
-Total net              +61.93%
-Max drawdown             3.72%
-Net P&L Rs             +61,934
+Trades                     140
+Win rate                 68.6%
+Avg net/trade          +0.472%
+Total net              +66.10%
+Max drawdown             3.95%
+Net P&L Rs             +66,100
 
 ===== 2025 =====
-Trades                      61
-Win rate                 65.6%
-Avg net/trade          +0.448%
-Total net              +27.30%
+Trades                      62
+Win rate                 66.1%
+Avg net/trade          +0.435%
+Total net              +26.95%
 Max drawdown             3.07%
-Net P&L Rs             +27,304
+Net P&L Rs             +26,953
 
 ===== 2026 =====
-Trades                      69
-Win rate                 71.0%
+Trades                      78
+Win rate                 70.5%
 Avg net/trade          +0.502%
-Total net              +34.63%
-Max drawdown             3.72%
-Net P&L Rs             +34,630
+Total net              +39.15%
+Max drawdown             3.95%
+Net P&L Rs             +39,147

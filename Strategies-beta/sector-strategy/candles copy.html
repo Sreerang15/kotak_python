@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nifty 5-Min + VTD + Measure</title>
+    <title>Nifty 5-Min + CPR + Measure</title>
     <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
     <style>
       :root {
@@ -124,12 +124,6 @@
         flex: 1;
         position: relative;
         min-height: 0;
-        isolation: isolate; /* stacking context so overlays sit above LWC canvas */
-      }
-      #indicator-container {
-        height: 160px;
-        border-top: 1px solid var(--border);
-        position: relative;
         isolation: isolate;
       }
 
@@ -142,6 +136,7 @@
         display: flex;
         gap: 20px;
         align-items: center;
+        flex-wrap: wrap;
       }
       .info-bar span b {
         color: var(--text);
@@ -237,21 +232,21 @@
         top: 0;
         bottom: 0;
         width: 1.5px;
-        background: #facc15; /* light yellow */
+        background: #facc15;
         opacity: 0.7;
         pointer-events: none;
         z-index: 50;
         display: none;
         margin: 0;
         padding: 0;
-        transform: translateX(-50%); /* center on the bar */
+        transform: translateX(-50%);
       }
     </style>
   </head>
   <body>
     <header>
       <div class="top-row">
-        <h1>Nifty 5-Min + VTD</h1>
+        <h1>Nifty 5-Min + CPR</h1>
         <div class="controls">
           <button class="primary" id="folderBtn">Select Root Folder</button>
           <input
@@ -265,6 +260,9 @@
             <option value="">— Select stock —</option>
           </select>
           <input type="date" id="datePicker" disabled />
+          <button id="sortCprBtn" disabled title="Sort by CPR width %">
+            Sort CPR %
+          </button>
           <span id="status">No folder selected</span>
           <span id="error"></span>
         </div>
@@ -292,28 +290,19 @@
       <div id="measureTip"></div>
     </div>
 
-    <div id="indicator-container">
-      <div id="vlineInd" class="vline-940"></div>
-    </div>
-
     <div class="info-bar">
       <span>Active: <b id="activeCount">0</b></span>
       <span>Visible: <b id="stockCount">0</b></span>
       <span>Bars: <b id="rowCount">—</b></span>
       <span>Range: <b id="dateRange">—</b></span>
       <span>Day: <b id="dayCount">—</b></span>
-      <span class="hint">Measure icon (top-left) · ↑ ↓ change stock</span>
+      <span>CPR: <b id="cprInfo">—</b></span>
+      <span class="hint">Measure · ↑↓ stock · Sort CPR % by width</span>
     </div>
 
     <script type="module">
       import { parquetReadObjects } from "https://cdn.jsdelivr.net/npm/hyparquet@1.35.1/+esm";
       import { compressors } from "https://cdn.jsdelivr.net/npm/hyparquet-compressors@1.1.1/+esm";
-
-      // ─── VTD parameters ─────────────────────────────────────
-      const ACCUM_LEN = 3;
-      const SIGNAL_LEN = 10;
-      const SPIKE_MULT = 2.0;
-      const SPIKE_STD_LEN = 20;
 
       // ─── State ──────────────────────────────────────────────
       const fileHandles = new Map();
@@ -325,10 +314,14 @@
       let currentStock = null;
       let lockedDate = null;
       let visibleStocks = [];
-      let timeOf940 = null; // unix seconds of 09:40 on the selected day
+      let timeOf940 = null;
+      let sortCprMode = null; // null | 'asc' | 'desc'
+      const cprWidthCache = new Map(); // key: `${stock}|${date}` → widthPct
 
-      let candleSeries, histSeries, signalSeries;
-      let chart, indChart;
+      let candleSeries;
+      let tcSeries, pivotSeries, bcSeries;
+      let pdhSeries, pdlSeries;
+      let chart;
 
       // Measure tool
       let measureMode = false;
@@ -346,7 +339,6 @@
       // ─── Charts ─────────────────────────────────────────────
       function initCharts() {
         const chartEl = document.getElementById("chart-container");
-        const indEl = document.getElementById("indicator-container");
 
         chart = LightweightCharts.createChart(chartEl, {
           layout: { background: { color: "#0f1115" }, textColor: "#d1d5db" },
@@ -372,38 +364,58 @@
           wickDownColor: "#ef4444",
         });
 
-        indChart = LightweightCharts.createChart(indEl, {
-          layout: { background: { color: "#0f1115" }, textColor: "#d1d5db" },
-          grid: {
-            vertLines: { color: "#1f2937" },
-            horzLines: { color: "#1f2937" },
-          },
-          rightPriceScale: { borderColor: "#2a2e38" },
-          timeScale: { borderColor: "#2a2e38", visible: false },
-        });
-
-        histSeries = indChart.addHistogramSeries({
-          priceFormat: { type: "volume" },
-        });
-
-        signalSeries = indChart.addLineSeries({
-          color: "#f59e0b",
-          lineWidth: 2,
+        // CPR — 3 horizontal lines (TC / Pivot / BC)
+        tcSeries = chart.addLineSeries({
+          color: "#f472b6",
+          lineWidth: 1.5,
+          lineStyle: LightweightCharts.LineStyle.Solid,
           priceLineVisible: false,
-          lastValueVisible: false,
+          lastValueVisible: true,
+          title: "TC",
+          crosshairMarkerVisible: false,
+        });
+        pivotSeries = chart.addLineSeries({
+          color: "#facc15",
+          lineWidth: 2,
+          lineStyle: LightweightCharts.LineStyle.Solid,
+          priceLineVisible: false,
+          lastValueVisible: true,
+          title: "Pivot",
+          crosshairMarkerVisible: false,
+        });
+        bcSeries = chart.addLineSeries({
+          color: "#60a5fa",
+          lineWidth: 1.5,
+          lineStyle: LightweightCharts.LineStyle.Solid,
+          priceLineVisible: false,
+          lastValueVisible: true,
+          title: "BC",
+          crosshairMarkerVisible: false,
         });
 
-        // Sync time scales
-        chart.timeScale().subscribeVisibleLogicalRangeChange((r) => {
-          if (r) indChart.timeScale().setVisibleLogicalRange(r);
-          update940Line();
+        // Previous day High / Low
+        pdhSeries = chart.addLineSeries({
+          color: "#a78bfa",
+          lineWidth: 1,
+          lineStyle: LightweightCharts.LineStyle.Dashed,
+          priceLineVisible: false,
+          lastValueVisible: true,
+          title: "PDH",
+          crosshairMarkerVisible: false,
         });
-        indChart.timeScale().subscribeVisibleLogicalRangeChange((r) => {
-          if (r) chart.timeScale().setVisibleLogicalRange(r);
-          update940Line();
+        pdlSeries = chart.addLineSeries({
+          color: "#fb923c",
+          lineWidth: 1,
+          lineStyle: LightweightCharts.LineStyle.Dashed,
+          priceLineVisible: false,
+          lastValueVisible: true,
+          title: "PDL",
+          crosshairMarkerVisible: false,
         });
 
-        // Also update on scroll/zoom
+        chart.timeScale().subscribeVisibleLogicalRangeChange(() => {
+          update940Line();
+        });
         chart
           .timeScale()
           .subscribeVisibleTimeRangeChange(() => update940Line());
@@ -413,52 +425,36 @@
             width: chartEl.clientWidth,
             height: chartEl.clientHeight,
           });
-          indChart.applyOptions({
-            width: indEl.clientWidth,
-            height: indEl.clientHeight,
-          });
           update940Line();
         });
         ro.observe(chartEl);
-        ro.observe(indEl);
 
-        // Re-append vlines last so they paint above LWC canvases
         const vMain = document.getElementById("vlineMain");
-        const vInd = document.getElementById("vlineInd");
         if (vMain) chartEl.appendChild(vMain);
-        if (vInd) indEl.appendChild(vInd);
 
         setupMeasureTool(chartEl);
       }
 
-      // ─── 09:40 vertical line (price chart + indicator) ───────
+      // ─── 09:40 vertical line ────────────────────────────────
       function update940Line() {
         const vMain = document.getElementById("vlineMain");
-        const vInd = document.getElementById("vlineInd");
 
         if (!timeOf940 || !chart) {
           vMain.style.display = "none";
-          vInd.style.display = "none";
           return;
         }
 
-        // Coordinate relative to chart container (includes full width)
         const x = chart.timeScale().timeToCoordinate(timeOf940);
 
         if (x === null || !Number.isFinite(x)) {
           vMain.style.display = "none";
-          vInd.style.display = "none";
           return;
         }
 
-        // Keep line on top of LWC canvases
         const left = Math.round(x) + "px";
         vMain.style.display = "block";
         vMain.style.left = left;
         vMain.style.zIndex = "50";
-        vInd.style.display = "block";
-        vInd.style.left = left;
-        vInd.style.zIndex = "50";
       }
 
       // ─── Measure tool ───────────────────────────────────────
@@ -589,62 +585,54 @@
         return null;
       }
 
-      // ─── Volume Trend Delta Plus ────────────────────────────
-      function computeVTD(candles) {
-        const n = candles.length;
-        if (n === 0) return;
-
-        const barDelta = new Array(n);
-        for (let i = 0; i < n; i++) {
-          const c = candles[i];
-          const rng = c.high - c.low;
-          barDelta[i] =
-            rng <= 0
-              ? 0
-              : (c.volume * (c.close - c.low - (c.high - c.close))) / rng;
+      // ─── CPR (Central Pivot Range) from previous day HLC ────
+      // Pivot = (H + L + C) / 3
+      // BC    = (H + L) / 2
+      // TC    = 2 * Pivot - BC   (swap so TC is always the higher)
+      function computeCPR(prevHigh, prevLow, prevClose) {
+        const pivot = (prevHigh + prevLow + prevClose) / 3;
+        let bc = (prevHigh + prevLow) / 2;
+        let tc = 2 * pivot - bc;
+        if (tc < bc) {
+          const tmp = tc;
+          tc = bc;
+          bc = tmp;
         }
+        const width = tc - bc;
+        const widthPct = pivot !== 0 ? (width / pivot) * 100 : 0;
+        return { tc, pivot, bc, width, widthPct };
+      }
 
-        const hist = new Array(n).fill(NaN);
-        for (let i = ACCUM_LEN - 1; i < n; i++) {
-          let sum = 0;
-          for (let j = 0; j < ACCUM_LEN; j++) sum += barDelta[i - j];
-          hist[i] = sum;
-        }
+      function getCprWidthPct(candles, dateStr) {
+        const prev = getPrevDayOHLC(candles, dateStr);
+        if (!prev) return null;
+        return computeCPR(prev.high, prev.low, prev.close).widthPct;
+      }
 
-        const signal = new Array(n).fill(NaN);
-        const k = 2 / (SIGNAL_LEN + 1);
-        let prev = null;
-        for (let i = 0; i < n; i++) {
-          if (isNaN(hist[i])) continue;
-          if (prev === null) {
-            prev = hist[i];
-            signal[i] = hist[i];
-          } else {
-            prev = hist[i] * k + prev * (1 - k);
-            signal[i] = prev;
+      // Get previous calendar day's OHLC from full series
+      function getPrevDayOHLC(allCandles, dateStr) {
+        const dayStart = Math.floor(
+          new Date(dateStr + "T00:00:00").getTime() / 1000,
+        );
+        // Look up to 10 calendar days back for previous session
+        for (let d = 1; d <= 10; d++) {
+          const start = dayStart - d * 86400;
+          const end = start + 86400;
+          const bars = allCandles.filter(
+            (c) => c.time >= start && c.time < end,
+          );
+          if (bars.length) {
+            let high = -Infinity,
+              low = Infinity,
+              close = bars[bars.length - 1].close;
+            for (const b of bars) {
+              if (b.high > high) high = b.high;
+              if (b.low < low) low = b.low;
+            }
+            return { high, low, close, bars: bars.length };
           }
         }
-
-        const spike = new Array(n).fill(false);
-        for (let i = SPIKE_STD_LEN - 1; i < n; i++) {
-          if (isNaN(hist[i])) continue;
-          let mean = 0;
-          for (let j = 0; j < SPIKE_STD_LEN; j++) mean += hist[i - j];
-          mean /= SPIKE_STD_LEN;
-          let variance = 0;
-          for (let j = 0; j < SPIKE_STD_LEN; j++) {
-            const d = hist[i - j] - mean;
-            variance += d * d;
-          }
-          const std = Math.sqrt(variance / SPIKE_STD_LEN);
-          spike[i] = Math.abs(hist[i]) > SPIKE_MULT * std;
-        }
-
-        for (let i = 0; i < n; i++) {
-          candles[i].delta = hist[i];
-          candles[i].signal = signal[i];
-          candles[i].spike = spike[i];
-        }
+        return null;
       }
 
       // ─── Collect files ──────────────────────────────────────
@@ -686,7 +674,6 @@
             wl.innerHTML = "";
             const sorted = [...sectors.keys()].sort();
             for (const sec of sorted) {
-              // Start with all sectors deselected
               const chip = document.createElement("div");
               chip.className = "chip";
               chip.textContent = sec
@@ -736,26 +723,106 @@
           if (filter && !name.toLowerCase().includes(filter)) continue;
           visibleStocks.push(name);
         }
-        visibleStocks.sort();
+
+        if (sortCprMode && lockedDate) {
+          visibleStocks.sort((a, b) => {
+            const ka = `${a}|${lockedDate}`;
+            const kb = `${b}|${lockedDate}`;
+            const va = cprWidthCache.has(ka) ? cprWidthCache.get(ka) : Infinity;
+            const vb = cprWidthCache.has(kb) ? cprWidthCache.get(kb) : Infinity;
+            return sortCprMode === "asc" ? va - vb : vb - va;
+          });
+        } else {
+          visibleStocks.sort();
+        }
 
         select.innerHTML = '<option value="">— Select stock —</option>';
         for (const name of visibleStocks) {
           const opt = document.createElement("option");
           opt.value = name;
-          opt.textContent = name;
+          const key = lockedDate ? `${name}|${lockedDate}` : null;
+          if (key && cprWidthCache.has(key)) {
+            const pct = cprWidthCache.get(key);
+            opt.textContent = `${name}  ${pct.toFixed(3)}%`;
+          } else {
+            opt.textContent = name;
+          }
           select.appendChild(opt);
         }
         document.getElementById("stockCount").textContent =
           visibleStocks.length;
         if (visibleStocks.includes(prev)) select.value = prev;
+
+        // Enable sort when we have date + visible stocks
+        const sortBtn = document.getElementById("sortCprBtn");
+        sortBtn.disabled = !(lockedDate && visibleStocks.length > 0);
       }
 
       document
         .getElementById("searchBox")
         .addEventListener("input", refreshStockList);
 
+      // ─── Sort by CPR width % ────────────────────────────────
+      document
+        .getElementById("sortCprBtn")
+        .addEventListener("click", async () => {
+          if (!lockedDate || !visibleStocks.length) return;
+
+          // Cycle: null → asc → desc → null
+          if (sortCprMode === null) sortCprMode = "asc";
+          else if (sortCprMode === "asc") sortCprMode = "desc";
+          else sortCprMode = null;
+
+          const btn = document.getElementById("sortCprBtn");
+          if (sortCprMode === "asc") {
+            btn.textContent = "CPR % ↑";
+            btn.classList.add("primary");
+          } else if (sortCprMode === "desc") {
+            btn.textContent = "CPR % ↓";
+            btn.classList.add("primary");
+          } else {
+            btn.textContent = "Sort CPR %";
+            btn.classList.remove("primary");
+            refreshStockList();
+            setStatus(currentStock || "Ready");
+            return;
+          }
+
+          setStatus(`Computing CPR % for ${visibleStocks.length} stocks…`);
+          setError("");
+
+          const missing = visibleStocks.filter(
+            (n) => !cprWidthCache.has(`${n}|${lockedDate}`),
+          );
+
+          let done = 0;
+          for (const name of missing) {
+            try {
+              const candles = await loadStock(name);
+              const pct = getCprWidthPct(candles, lockedDate);
+              cprWidthCache.set(
+                `${name}|${lockedDate}`,
+                pct != null ? pct : Infinity,
+              );
+            } catch (err) {
+              cprWidthCache.set(`${name}|${lockedDate}`, Infinity);
+              console.error(name, err);
+            }
+            done++;
+            if (done % 5 === 0 || done === missing.length) {
+              setStatus(
+                `CPR % ${done}/${missing.length} · sorting ${sortCprMode}`,
+              );
+            }
+          }
+
+          refreshStockList();
+          setStatus(
+            `Sorted by CPR width % ${sortCprMode === "asc" ? "↑ narrow first" : "↓ wide first"}`,
+          );
+        });
+
       // ─── Load stock ─────────────────────────────────────────
-      // Wrap ArrayBuffer as AsyncBuffer (hyparquet requires byteLength + slice)
       function toAsyncBuffer(ab) {
         return {
           byteLength: ab.byteLength,
@@ -778,7 +845,6 @@
           throw new Error("Empty or invalid parquet file");
         }
 
-        // Must pass { file: AsyncBuffer } — not the buffer alone
         const rows = await parquetReadObjects({
           file: toAsyncBuffer(arrayBuffer),
           compressors,
@@ -799,7 +865,6 @@
           candles.push({ time, open, high, low, close, volume });
         }
         candles.sort((a, b) => a.time - b.time);
-        computeVTD(candles);
         dataCache.set(stockName, candles);
         return candles;
       }
@@ -855,6 +920,12 @@
         if (!dateStr) return;
         lockedDate = dateStr;
 
+        // Re-enable sort button for this date; keep prior sort mode if any
+        const sortBtn = document.getElementById("sortCprBtn");
+        sortBtn.disabled = visibleStocks.length === 0;
+        // Rebuild list so % labels refresh for new date
+        refreshStockList();
+
         if (!currentData.length) return;
 
         const dayStart = Math.floor(
@@ -866,17 +937,13 @@
         );
         document.getElementById("dayCount").textContent = dayCandles.length;
 
-        // Find 09:40 candle — try local hours, UTC hours, and IST offset
+        // Find 09:40 candle
         timeOf940 = null;
         if (dayCandles.length) {
           const is940 = (c) => {
             const d = new Date(c.time * 1000);
-            // Local browser time
             if (d.getHours() === 9 && d.getMinutes() === 40) return true;
-            // UTC time (data stored as pure UTC of 09:40)
             if (d.getUTCHours() === 9 && d.getUTCMinutes() === 40) return true;
-            // IST wall-clock stored as UTC (common in NSE dumps):
-            // 09:40 IST = 04:10 UTC
             if (d.getUTCHours() === 4 && d.getUTCMinutes() === 10) return true;
             return false;
           };
@@ -885,7 +952,6 @@
           if (hit) {
             timeOf940 = hit.time;
           } else {
-            // Fallback candidates: local 09:40 and IST-as-UTC 09:40
             const candidates = [
               Math.floor(new Date(dateStr + "T09:40:00").getTime() / 1000),
               Math.floor(
@@ -904,15 +970,18 @@
                 }
               }
             }
-            // Snap only if within 10 minutes of a candidate
             if (best != null && bestDiff <= 600) timeOf940 = best;
           }
         }
 
         if (!dayCandles.length) {
           candleSeries.setData([]);
-          histSeries.setData([]);
-          signalSeries.setData([]);
+          tcSeries.setData([]);
+          pivotSeries.setData([]);
+          bcSeries.setData([]);
+          pdhSeries.setData([]);
+          pdlSeries.setData([]);
+          document.getElementById("cprInfo").textContent = "—";
           update940Line();
           setStatus(`No data · ${dateStr}`);
           return;
@@ -928,7 +997,7 @@
           })),
         );
 
-        // Marker on the 09:40 bar (backup if line is off-screen)
+        // Marker on the 09:40 bar
         if (timeOf940 != null) {
           candleSeries.setMarkers([
             {
@@ -943,37 +1012,50 @@
           candleSeries.setMarkers([]);
         }
 
-        histSeries.setData(
-          dayCandles.map((c) => {
-            if (isNaN(c.delta)) return { time: c.time, value: 0 };
-            const isUp = c.delta >= 0;
-            const color = c.spike
-              ? isUp
-                ? "rgba(34,197,94,0.95)"
-                : "rgba(239,68,68,0.95)"
-              : isUp
-                ? "rgba(34,197,94,0.45)"
-                : "rgba(239,68,68,0.45)";
-            return { time: c.time, value: c.delta, color };
-          }),
-        );
+        // ─── CPR + PDH/PDL from previous trading day ──────────
+        const prev = getPrevDayOHLC(currentData, dateStr);
+        if (prev) {
+          const { tc, pivot, bc, width, widthPct } = computeCPR(
+            prev.high,
+            prev.low,
+            prev.close,
+          );
+          const firstT = dayCandles[0].time;
+          const lastT = dayCandles[dayCandles.length - 1].time;
 
-        signalSeries.setData(
-          dayCandles
-            .filter((c) => !isNaN(c.signal))
-            .map((c) => ({ time: c.time, value: c.signal })),
-        );
+          // Draw as two-point lines spanning the whole visible day
+          const lineData = (price) => [
+            { time: firstT, value: price },
+            { time: lastT, value: price },
+          ];
+          tcSeries.setData(lineData(tc));
+          pivotSeries.setData(lineData(pivot));
+          bcSeries.setData(lineData(bc));
+          pdhSeries.setData(lineData(prev.high));
+          pdlSeries.setData(lineData(prev.low));
+
+          // Cache for sort
+          if (currentStock) {
+            cprWidthCache.set(`${currentStock}|${dateStr}`, widthPct);
+          }
+
+          document.getElementById("cprInfo").textContent =
+            `TC ${tc.toFixed(2)} · P ${pivot.toFixed(2)} · BC ${bc.toFixed(2)} · w ${width.toFixed(2)} (${widthPct.toFixed(3)}%) · PDH ${prev.high.toFixed(2)} · PDL ${prev.low.toFixed(2)}`;
+        } else {
+          tcSeries.setData([]);
+          pivotSeries.setData([]);
+          bcSeries.setData([]);
+          pdhSeries.setData([]);
+          pdlSeries.setData([]);
+          document.getElementById("cprInfo").textContent = "no prev day";
+        }
 
         const firstTime = dayCandles[0].time;
         const lastTime = dayCandles[dayCandles.length - 1].time;
 
         requestAnimationFrame(() => {
           chart.timeScale().setVisibleRange({ from: firstTime, to: lastTime });
-          indChart
-            .timeScale()
-            .setVisibleRange({ from: firstTime, to: lastTime });
           chart.priceScale("right").applyOptions({ autoScale: true });
-          indChart.priceScale("right").applyOptions({ autoScale: true });
           update940Line();
         });
 
