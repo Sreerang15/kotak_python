@@ -28,11 +28,12 @@ from collections import defaultdict
 import numpy as np
 import pandas as pd
 
+
 # ───────────────────────── CONFIG ─────────────────────────
 INDEX_DIR = "./index-data"
 STOCK_ROOT = "./sector-data"
 LOG_FILE = "sector_fvg_locked_v4.log"
-WRITE_LOG = True                     # False = do not write the daily log file
+WRITE_LOG = False                     # False = do not write the daily log file
 
 MIN_MOVE_PCT = 1.0
 TREND_DAYS = 10
@@ -55,8 +56,8 @@ STOCK_GAP_PCT = 1                    # None = off
 STOCK_GAP_ACTION = "demote"          # or "exclude"
 STOCK_TS_IS_CANDLE_END = False
 
-SL_PCT = 3.0
-TP_PCT = 1.5
+SL_PCT = 2.5
+TP_PCT = 2
 BREAKOUT_CANDLE_STOP = True          # stop also counts inside the entry candle
 RANK_MODE = "pvt_top_n"               # v4: top PVT stocks watched. "locked" = the v3 ranking
 PVT_TOP_N = 5                        # stocks watched per sector: the ones with the strongest PVT slope

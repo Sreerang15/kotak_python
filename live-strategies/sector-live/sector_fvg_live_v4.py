@@ -97,8 +97,8 @@ FVG_THRESHOLD_PCT = 0.0
 FVG_LAST_ENTRY_HM = 14 * 60 + 45
 ENTRY_TRIGGER_CANDLES = 1
 STOCK_GAP_PCT = 1                    # same-instant tie-break only. None = off
-SL_PCT = 3.0                         # shown in the alert (not automated)
-TP_PCT = 1.5
+SL_PCT = 2.5                         # shown in the alert (not automated)
+TP_PCT = 2
 SQUARE_OFF_TIME = dtime(15, 15)
 
 DECISION_HM = DECISION_TIME.hour * 60 + DECISION_TIME.minute        # 585
@@ -112,6 +112,11 @@ INDEX_TO_FOLDER = {
     "CNXMEDIA": "Nifty_Media", "CNXMETAL": "Nifty_Metal", "NIFTOILGAS": "Nifty_Oil_Gas",
     "NIFTYPHARMA": "Nifty_Pharma", "NIFTYPSUBANK": "Nifty_Psu_bank",
     "NIFPVTBANK": "Nifty_Pvt_Bank", "CNXREALTY": "Nifty_Realty",
+    "NIFTYFINSERVICE": "Nifty_Financial_Services",
+    "NIFTYENERGY": "Nifty_Energy",
+    "NIFTYINFRA": "Nifty_Infra",
+    "NIFTYCONSUMPTION": "Nifty_Consumption",
+    "NIFTYCOMMODITIES": "Nifty_Commodities",
 }
 # Index names that historical_data accepts (after "nse_cm|"). Several names per index are tried in order;
 # the first one that returns data is used for the whole day. Add more if --check reports a failure.
@@ -128,24 +133,35 @@ INDEX_NAMES = {
     "NIFTYIT": ["Nifty IT"],
     "CNXREALTY": ["Nifty Realty"],
     "NIFPVTBANK": ["Nifty Pvt Bank", "Nifty Private Bank"],
+    "NIFTYFINSERVICE": ["Nifty Fin Service"],
+    "NIFTYENERGY": ["Nifty Energy"],
+    "NIFTYINFRA": ["Nifty Infra"],
+    "NIFTYCONSUMPTION": ["Nifty Consumption"],
+    "NIFTYCOMMODITIES": ["Nifty Commodities"],
 }
 INDEX_NEOSYMBOL = {key: "nse_cm|" + names[0] for key, names in INDEX_NAMES.items()}     # updated at start-up
 
 
 SECTOR_STOCKS = {
-    "Nifty_Auto": ["ASHOKLEY", "BAJAJ-AUTO", "BHARATFORG", "BOSCHLTD", "EICHERMOT", "HEROMOTOCO", "HYUNDAI", "MARUTI", "MOTHERSON", "M_M", "SONACOMS", "TIINDIA", "TMPV", "TVSMOTOR", "UNOMINDA"],
-    "Nifty_Consumer_durables": ["AMBER", "BATAINDIA", "BLUESTARCO", "CROMPTON", "DIXON", "HAVELLS", "KAJARIACER", "KALYANKJIL", "LGEINDIA", "PGEL", "THANGAMAYL", "TITAN", "VOLTAS", "WHIRLPOOL"],
+    "Nifty_Auto": ["FORCEMOT", "ASHOKLEY", "ATHERENERG", "BAJAJ-AUTO", "BHARATFORG", "BOSCHLTD", "EICHERMOT", "HEROMOTOCO", "HYUNDAI", "MARUTI", "MOTHERSON", "M_M", "SONACOMS", "TIINDIA", "TMPV", "TVSMOTOR", "UNOMINDA"],
+    "Nifty_Consumer_durables": ["AMBER", "KAYNES", "BATAINDIA", "BLUESTARCO", "CROMPTON", "DIXON", "HAVELLS", "KAJARIACER", "KALYANKJIL", "LGEINDIA", "PGEL", "THANGAMAYL", "TITAN", "VOLTAS", "WHIRLPOOL"],
     "Nifty_Fmcg": ["BRITANNIA", "COLPAL", "DABUR", "GODFRYPHLP", "GODREJCP", "HINDUNILVR", "ITC", "MARICO", "NESTLEIND", "PATANJALI", "RADICO", "TATACONSUM", "UBL", "UNITDSPR", "VBL"],
     "Nifty_Healthcare": ["ABBOTINDIA", "ALKEM", "APOLLOHOSP", "AUROPHARMA", "BIOCON", "CIPLA", "DIVISLAB", "DRREDDY", "FORTIS", "GLAND", "GLENMARK", "IPCALAB", "KIMS", "LAURUSLABS", "LUPIN", "MANKIND", "MAXHEALTH", "SUNPHARMA", "TORNTPHARM", "ZYDUSLIFE"],
-    "Nifty_IT": ["AFFLE", "BHARTIHEXA", "COFORGE", "CYIENT", "HCLTECH", "HEXT", "HFCL", "IKS", "INDUSTOWER", "INFY", "INTELLECT", "KPITTECH", "LTM", "LTTS", "MPHASIS", "NETWEB", "OFSS", "PERSISTENT", "SAGILITY", "TATACOMM", "TATAELXSI", "TATATECH", "TCS", "TECHM", "WIPRO", "ZENSARTECH"],
+    "Nifty_IT": ["POLICYBZR", "BHARTIHEXA", "CAMS", "COFORGE", "CYIENT", "HCLTECH", "HEXT", "HFCL", "IKS", "INDUSTOWER", "INFY", "INTELLECT", "KPITTECH", "LTM", "LTTS", "MPHASIS", "NETWEB", "OFSS", "PERSISTENT", "SAGILITY", "TATACOMM", "TATAELXSI", "TATATECH", "TCS", "TECHM", "WIPRO", "ZENSARTECH"],
     "Nifty_Media": ["DBCORP", "MPSLTD", "NAZARA", "PFOCUS", "PVRINOX", "SAREGAMA", "SUNTV", "TIPSMUSIC", "ZEEL"],
     "Nifty_Metal": ["ADANIENT", "APLAPOLLO", "HINDALCO", "HINDCOPPER", "HINDZINC", "JINDALSTEL", "JSL", "JSWSTEEL", "LLOYDSME", "NATIONALUM", "NMDC", "SAIL", "TATASTEEL", "VAML", "VEDL"],
     "Nifty_Oil_Gas": ["AEGISLOG", "AEGISVOPAK", "ATGL", "BPCL", "CASTROLIND", "CHENNPETRO", "GAIL", "HINDPETRO", "IGL", "IOC", "MGL", "OIL", "ONGC", "PETRONET", "RELIANCE"],
     "Nifty_Pharma": ["ABBOTINDIA", "AJANTPHARM", "ALKEM", "AUROPHARMA", "BIOCON", "CIPLA", "DIVISLAB", "DRREDDY", "GLAND", "GLENMARK", "IPCALAB", "LAURUSLABS", "LUPIN", "MANKIND", "PPLPHARMA", "SAILIFE", "SUNPHARMA", "TORNTPHARM", "WOCKPHARMA", "ZYDUSLIFE"],
     "Nifty_Psu_bank": ["BANKBARODA", "BANKINDIA", "CANBK", "CENTRALBK", "INDIANB", "IOB", "MAHABANK", "PNB", "SBIN", "UCOBANK", "UNIONBANK"],
-    "Nifty_Pvt_Bank": ["AXISBANK", "BANDHANBNK", "FEDERALBNK", "HDFCBANK", "ICICIBANK", "IDFCFIRSTB", "INDUSINDBK", "KOTAKBANK", "RBLBANK"],
+    "Nifty_Pvt_Bank": ["UJJIVANSFB", "AXISBANK", "BANDHANBNK", "FEDERALBNK", "HDFCBANK", "ICICIBANK", "IDFCFIRSTB", "INDUSINDBK", "KOTAKBANK", "RBLBANK"],
+    "Nifty_Realty": ["NBCC", "DLF", "GODREJPROP", "LODHA", "OBEROIRLTY", "PHOENIXLTD", "PRESTIGE"],
+    "Nifty_Financial_Services": ["LTF", "ANANDRATHI", "MANAPPURAM", "ABCAPITAL", "MFSL", "LICHSGFIN", "BSE", "HDFCLIFE", "RECLTD", "PFC", "PNBHOUSING", "IEX", "KFINTECH", "SBICARD", "JIOFIN", "ICICIGI", "SBILIFE", "SHRIRAMFIN", "MUTHOOTFIN", "BAJAJFINSV", "CHOLAFIN", "BAJFINANCE"],
+    "Nifty_Energy": ["ABB", "NHPC", "COALINDIA", "ADANIENSOL", "INOXWIND", "TATAPOWER", "SUZLON", "POWERGRID", "NTPC", "POWERINDIA", "ADANIPOWER", "CGPOWER", "ENRIN", "BHEL", "ADANIGREEN", "JSWENERGY", "SIEMENS", "GVT&D"],
+    "Nifty_Infra": ["RVNL", "INDIGO", "GMRAIRPORT", "INDHOTEL", "KARURVYSYA", "BHARTIARTL", "ADANIPORTS", "CUMMINSIND", "CONCOR", "GRASIM", "LT", "TATAPOWER", "SUZLON", "POWERGRID", "NTPC", "ADANIPOWER", "CGPOWER", "ADANIGREEN", "GVT&D", "ULTRACEMCO"],
+    "Nifty_Consumption": ["NAUKRI", "PAYTM", "NYKAA", "PAGEIND", "INDIGO", "INDHOTEL", "DMART", "JUBLFOOD", "BHARTIARTL", "ASIANPAINT", "ETERNAL", "TATAPOWER", "TRENT"],
+    "Nifty_Commodities": ["GRASIM", "NHPC", "COALINDIA", "ADANIENSOL", "SRF", "TATAPOWER", "NTPC", "ADANIPOWER", "AMBUJACEM", "UPL", "ADANIGREEN", "PIDILITIND", "JSWENERGY", "SHREECEM", "ULTRACEMCO"],
 }
-# (Nifty_Realty has no stock folder in your backtest data, so a Realty signal has no stocks to watch, as in the backtest.)
+
 
 
 # ───────────────────────── HELPERS ─────────────────────────
@@ -502,6 +518,7 @@ class QuietSdk:
 class Api:
     """Thin wrapper: throttled, retrying historical-candle calls and the margin lookup."""
     MIN_GAP_S = API_MIN_GAP_S
+    _blocked_until = 0.0
 
     def __init__(self, client):
         self.client = client
@@ -510,7 +527,7 @@ class Api:
 
     def _gate(self):
         with self._lock:
-            wait = self._last + self.MIN_GAP_S - time.time()
+            wait = max(self._last + self.MIN_GAP_S, self._blocked_until) - time.time()
             if wait > 0:
                 time.sleep(wait)
             self._last = time.time()
@@ -525,12 +542,9 @@ class Api:
                 log_debug(f"historical_data {neosymbol} {interval}: {ex}")
                 time.sleep(1.5 * (attempt + 1))
                 continue
-            if isinstance(r, dict) and r.get("rateLimit"):
-                try:
-                    wait = float(r["rateLimit"].get("Retry-After", 3))
-                except (TypeError, ValueError):
-                    wait = 3.0
-                time.sleep(min(wait, 20.0))
+            if isinstance(r, dict) and (r.get("rateLimit") or str(r.get("code")) == "429"):
+                log_debug(f"429 {neosymbol} {interval}, attempt {attempt + 1}")
+                self._blocked_until = time.time() + 5 * (attempt + 1)      # pauses all threads
                 continue
             rows = ((r or {}).get("data") or {}).get("candles") if isinstance(r, dict) else None
             if rows is None:
@@ -696,6 +710,20 @@ def fetch_stock_candles(api, st, today):
                  if FIRST_HM <= p[0].hour * 60 + p[0].minute < bucket_hm]
 
 
+def fetch_stock_daily(api, st, today):
+    daily = [p for p in parse_rows(api.candles(f"nse_cm|{st.token}", "D", (today - timedelta(days=10)).isoformat(),
+                                               today.isoformat())) if p[0].date() < today]
+    if daily:
+        st.pc, st.pdh, st.pdl = daily[-1][4], daily[-1][2], daily[-1][3]
+
+
+def incomplete(st):
+    """True if any 09:15-09:40 candle is missing or has no volume."""
+    d, _ = st.day()
+    early = d.hm < DECISION_HM
+    return bool(early.sum() != (DECISION_HM - FIRST_HM) // CANDLE_MINUTES or (d.V[early] <= 0).any())
+
+
 # ───────────────────────── LIVE RUNNER ─────────────────────────
 class State:
     def __init__(self):
@@ -708,6 +736,8 @@ class State:
         self.lock = asyncio.Lock()
         self.start_before_open = False
         self.result = None
+        self.last_tick = time.time()
+        self.last_warn = 0.0
 
 
 def finish(state, text=None, color="\033[96m"):
@@ -739,12 +769,43 @@ async def check_entry(state, stocks, api, pool):
             if qty < 1:
                 st.excluded = True            # price too high for the capital: look at the next stock
                 continue
-            emit(entry_text(state.side, st, e, qty, st.feed.last_ltp), "\033[92m" if state.side == 1 else "\033[91m", beep=True)
+            d, _ = st.day()
+            side, price = state.side, e["fill"]
+            sl = price * (1 - side * SL_PCT / 100)
+            tp = price * (1 + side * TP_PCT / 100)
+            now = datetime.now()
+            late_min = now.hour * 60 + now.minute - e["ehm"]
+            text = entry_text(side, st, e, qty, st.feed.last_ltp)
+            for j in np.where(d.hm >= e["ehm"])[0]:            # candles after the entry
+                worst = d.L[j] if side == 1 else d.H[j]
+                best = d.H[j] if side == 1 else d.L[j]
+                hit_sl, hit_tp = side * (worst - sl) <= 0, side * (best - tp) >= 0
+                if hit_sl or hit_tp:                           # stop first, as in the backtest
+                    finish(state, f"MISSED ({'stop' if hit_sl else 'target'} already hit in the "
+                                  f"{hm_str(int(d.hm[j]))} candle), DO NOT ENTER | {text}")
+                    return
+            if late_min > CANDLE_MINUTES:
+                text = f"LATE by {late_min} min, check the current price first | {text}"
+            emit(text, "\033[92m" if side == 1 else "\033[91m", beep=True)
             finish(state)
             return
 
 
-async def decide(state, api, today, index_daily_task, members, pool):
+async def keep_only_watch(state, ws, stocks):
+    """Stop the feed for every stock that is not on the watch list. A failure only costs bandwidth."""
+    keep = {st.token for st in state.watch}
+    drop = [st for st in stocks if st.token not in keep]
+    if not drop:
+        return
+    try:
+        from neo_api_client.websocket.feed import WsToken
+        await ws.unsubscribe_scrips([WsToken("nse_cm", st.token) for st in drop])
+        emit(f"Unsubscribed {len(drop)} stocks, {len(keep)} still live")
+    except Exception as ex:
+        log_debug(f"unsubscribe failed: {ex!r}")
+
+
+async def decide(state, api, today, index_daily_task, members, pool, ws, subscribed):
     loop = asyncio.get_running_loop()
     try:
         index_daily = await index_daily_task
@@ -763,13 +824,32 @@ async def decide(state, api, today, index_daily_task, members, pool):
         emit(f"INDEX SELECTED | {INDEX_NEOSYMBOL[key].split('|')[1]} ({key}) | {'BUY' if side == 1 else 'SELL'} | "
              f"move {result['move']:+.2f}% at {DECISION_TIME:%H:%M} | 10-day trend {'up' if infos[key]['trend'] == 1 else 'down'}",
              "\033[93m", beep=True)
-        stocks = [s for s in members.get(key, []) if s.token and s.pc is not None]
+        sector = [s for s in members.get(key, []) if s.token]
+        for s in [x for x in sector if x.pc is None]:                 # retry failed daily bars
+            await loop.run_in_executor(pool, fetch_stock_daily, api, s, today)
+        no_daily = [s.name for s in sector if s.pc is None]
+        if no_daily:
+            emit(f"WARNING: no daily data, skipped: {', '.join(no_daily)}", "\033[91m")
+        stocks = [s for s in sector if s.pc is not None]
         if not stocks:
             finish(state, f"No stocks mapped for {key} (no stock folder / no tokens) - no trade today. Exiting.")
             return
         if PREFER_VENDOR_CANDLES or not state.start_before_open:
             await asyncio.gather(*[loop.run_in_executor(pool, fetch_stock_candles, api, s, today) for s in stocks])
+        for attempt in range(3):                                      # fill whatever the ticks missed
+            bad = [s for s in stocks if incomplete(s)]
+            if not bad:
+                break
+            emit(f"Candles incomplete for {len(bad)} stocks, fetching from API (try {attempt + 1})", "\033[93m")
+            await asyncio.gather(*[loop.run_in_executor(pool, fetch_stock_candles, api, s, today) for s in bad])
+        bad = [s.name for s in stocks if incomplete(s)]
+        if bad:
+            emit(f"WARNING: still incomplete: {', '.join(bad)}", "\033[91m")
         watch = build_watchlist(stocks, side)
+        if not watch and len(bad) == len(stocks):
+            finish(state, "DATA ERROR: could not get complete candles. This is NOT a strategy result. "
+                          "Check internet and restart.", "\033[91m")
+            return
         if not watch:
             finish(state, "No stock in the sector has a PVT slope in the trade direction - no trade today. Exiting.")
             return
@@ -778,6 +858,7 @@ async def decide(state, api, today, index_daily_task, members, pool):
             st.sig = st.signature()
         print("Watching: " + " , ".join(f"{st.name} (PVT {s:+.4g})" for st, s in watch))
         state.phase = "watch"
+        await keep_only_watch(state, ws, subscribed)
         await check_entry(state, state.watch, api, pool)
     except Exception as ex:
         log_debug(f"decide failed: {ex!r}")
@@ -830,9 +911,10 @@ async def run_live():
             async for message in ws:
                 if not isinstance(message, SFeedScrip):
                     continue
+                state.last_tick = time.time()
                 st = by_symbol.get(message.trading_symbol or "") or by_token.get(str(message.instrument_token))
-                if st is None:
-                    continue
+                if st is None or (state.phase == "watch" and st not in state.watch):
+                    continue                    # late ticks of unsubscribed stocks are ignored
                 st.feed.tick(time.time(), float(message.last_traded_price), float(message.volume_traded_today or 0))
                 if state.phase == "watch" and st in state.watch:
                     sig = st.signature()
@@ -843,17 +925,24 @@ async def run_live():
         async def clock():
             while state.phase != "done":
                 ts = time.time()
-                for st in stocks:
+                for st in (state.watch if state.phase == "watch" else stocks):
                     if st.feed.cur is not None:
                         st.feed.roll(ts)
                 now = datetime.now()
                 if state.phase == "wait" and now >= datetime.combine(now.date(), DECISION_TIME) + timedelta(seconds=DECISION_DELAY_S):
                     state.phase = "deciding"
-                    asyncio.create_task(decide(state, api, today, daily_task, members, pool))
+                    asyncio.create_task(decide(state, api, today, daily_task, members, pool, ws, stocks))
+                silent = ts - state.last_tick > 60 and dtime(9, 16) <= now.time() < dtime(15, 30)
+                if silent and ts - state.last_warn > 60:
+                    state.last_warn = ts
+                    emit("WARNING: no ticks for 60s. Check internet; restart if this repeats.", "\033[91m", beep=True)
                 if state.phase == "watch":
                     bucket = int(ts // (CANDLE_MINUTES * 60))
                     if bucket != state.last_bucket:
                         state.last_bucket = bucket
+                        if ts - state.last_tick > 60:           # feed down: use API candles
+                            await asyncio.gather(*[loop.run_in_executor(pool, fetch_stock_candles, api, s, today)
+                                                   for s in state.watch])
                         await check_entry(state, state.watch, api, pool)
                     if now.time() >= LAST_ENTRY_TIME:
                         finish(state, f"No entry before {LAST_ENTRY_TIME:%H:%M} - no trade today. Exiting.")

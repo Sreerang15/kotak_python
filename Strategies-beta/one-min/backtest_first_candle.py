@@ -2,16 +2,29 @@
 Backtest - First 1-minute candle, 50% retrace strategy (SELL and BUY setups)
 ----------------------------------------------------------------------------
 DATA (one parquet file per stock, same file name in both folders, e.g. RELIANCE.parquet)
-    --dir-5min   folder with 5-min candles  (whole day, index = candle START time, columns Open High Low Close Volume)
-    --dir-1min   folder with 1-min candles  (only 09:15-09:19, same columns)
+    DIR_5MIN   folder with 5-min candles  (whole day, index = candle START time, columns Open High Low Close Volume)
+    DIR_1MIN   folder with 1-min candles  (only 09:15-09:19, same columns)
+    Set the folder paths in the "FOLDER PATHS" block near the top of this file (DIR_5MIN, DIR_1MIN, OUT_DIR).
 
 STRATEGY
     First 1-min candle of the day (09:15):
-      SELL setup: Open == High.  Wait for price to trade below the first candle's Low,
+      SELL setup: Open == High.  The first candle must CLOSE BELOW the previous day's Low (PREV_DAY_FILTER).
+                  Wait for price to trade below the first candle's Low,
                   then for price to retrace UP to the 50% level = (High + Low) / 2.  SELL there.
-      BUY  setup: Open == Low.   Wait for price to trade above the first candle's High,
+      BUY  setup: Open == Low.   The first candle must CLOSE ABOVE the previous day's High (PREV_DAY_FILTER).
+                  Wait for price to trade above the first candle's High,
                   then for price to retrace DOWN to the 50% level.  BUY there.
-    One trade per stock per day.
+    Previous day High/Low = High/Low of the stock's previous trading day in the 5-min file (whole day).
+    A stock-day with no previous day in the data (e.g. the first day of the file) is skipped.
+    One trade per stock per day is found first; then (ONE_TRADE_PER_DAY = True) only ONE trade per day is kept
+    across all stocks.
+
+PICK RULE (which stock is traded when several stocks trigger on the same day)
+    The FIRST stock to enter that day is traded, all other stocks are ignored. "First" = earliest entry time.
+    If several entered in the same candle (common at 09:20, because 5-min candles do not tell the order inside the
+    candle), TIE_BREAK decides: "volume" = highest first-candle volume, "symbol" = alphabetical.
+    All candidate trades are still saved in trades_all.log so you can inspect or change the rule.
+    Set ONE_TRADE_PER_DAY = False (or pass --all-trades) to take every stock's trade.
 
 HOW THE PRICE PATH IS BUILT
     09:16 - 09:19 : 1-min candles (exact order of events)
@@ -32,15 +45,17 @@ CONSERVATIVE RULES (a candle only has O/H/L/C, the order of events inside it is 
       An entry candle that opens beyond the 50% level fills at its open.
 
 USAGE
-    python backtest_first_candle.py --dir-5min nse_5min_data/stocks --dir-1min nse_1min_first5_data/stocks
-    python backtest_first_candle.py ... --target-r 1.5 --stop pct --stop-pct 0.6 --capital 100000 --cost-pct 0.05
-    python backtest_first_candle.py ... --only RELIANCE,TCS --from 2026-01-01 --to 2026-06-30 --workers 4
+    python backtest_first_candle.py
+    python backtest_first_candle.py --target-r 1.5 --stop pct --stop-pct 0.6 --capital 100000 --cost-pct 0.05
+    python backtest_first_candle.py --only RELIANCE,TCS --from 2026-01-01 --to 2026-06-30 --workers 4
 
-OUTPUT (./backtest_results/)
-    trades.csv         every trade
-    per_stock.csv      summary per stock
-    equity_daily.csv   net P&L per day and cumulative
-    summary printed on screen
+OUTPUT (OUT_DIR, default ./backtest_results/)
+    backtest.log       run settings + full summary (same text as the screen)
+    trades.log         the trades taken (one per day when ONE_TRADE_PER_DAY is on)
+    trades_all.log     every candidate trade of every stock (before the one-per-day pick)
+    per_stock.log      summary per stock
+    equity_daily.log   net P&L per day and cumulative
+    (no CSV files are written)
 """
 
 import argparse
@@ -51,6 +66,18 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+# ─────────────────────────────────────────────
+# FOLDER PATHS - EDIT THESE
+# ─────────────────────────────────────────────
+DIR_5MIN = Path(__file__).resolve().parents[2] / "Stocks-database" / "fno_merged_data"
+DIR_1MIN = Path(__file__).resolve().parent / "nse_1min_first5_data" / "stocks"
+OUT_DIR = r"./backtest_results"
+
+TIE_BREAK = "volume"               # when several stocks enter in the SAME candle: "volume" = highest first-candle volume, "symbol" = alphabetical
+PREV_DAY_FILTER = True             # BUY only if the first 1-min candle CLOSES above the previous day's High;
+                                   # SELL only if it CLOSES below the previous day's Low
+ONE_TRADE_PER_DAY = True           # True: only ONE trade per day across ALL stocks (see PICK RULE in the docstring)
+
 EPS = 1e-6
 FIRST_MIN = 9 * 60 + 15            # 09:15 (minute of the day)
 ONE_MIN_LAST = 9 * 60 + 19         # last 1-min candle used (09:19)
@@ -60,8 +87,9 @@ FIVE_MIN_FIRST = 9 * 60 + 20       # first 5-min candle used (09:20)
 # ─────────────────────────────────────────────
 # core: one stock, one day
 # ─────────────────────────────────────────────
-def simulate_day(m1, m5, cfg):
+def simulate_day(m1, m5, cfg, prev):
     """m1: arrays of the day's 1-min candles (min, o, h, l, c);  m5: same for 5-min candles.
+    prev: (previous day High, previous day Low) or None.
     Returns (trade_dict | None, reason_string)."""
     # ---- first candle -------------------------------------------------
     if len(m1["min"]) == 0 or m1["min"][0] != FIRST_MIN:
@@ -75,6 +103,16 @@ def simulate_day(m1, m5, cfg):
         side = "BUY"
     else:
         return None, "no_setup"
+
+    # ---- previous-day filter: first candle must CLOSE beyond the previous day's range ----
+    fc = m1["c"][0]
+    if cfg["prev_day_filter"]:
+        if prev is None:
+            return None, "no_prev_day"
+        if side == "BUY" and not fc > prev[0] + EPS:
+            return None, "close_not_above_prev_high"
+        if side == "SELL" and not fc < prev[1] - EPS:
+            return None, "close_not_below_prev_low"
 
     # ---- price path: 1-min 09:16-09:19, then 5-min from 09:20 ----------
     k1 = (m1["min"] > FIRST_MIN) & (m1["min"] <= ONE_MIN_LAST)
@@ -155,6 +193,9 @@ def simulate_day(m1, m5, cfg):
 
     return {
         "side": side,
+        "first_volume": int(m1["v"][0]),
+        "first_close": fc,
+        "prev_high": prev[0] if prev else np.nan, "prev_low": prev[1] if prev else np.nan,
         "first_open": fo, "first_high": float(fh if sgn > 0 else -fl), "first_low": float(fl if sgn > 0 else -fh),
         "level_50": sgn * mid,
         "entry_time": f"{t[entry_i] // 60:02d}:{t[entry_i] % 60:02d}",
@@ -181,6 +222,7 @@ def _arrays(df):
         "min": (idx.hour * 60 + idx.minute).to_numpy(),
         "o": df["Open"].to_numpy(float), "h": df["High"].to_numpy(float),
         "l": df["Low"].to_numpy(float), "c": df["Close"].to_numpy(float),
+        "v": df["Volume"].to_numpy(float),
     }
 
 
@@ -198,6 +240,11 @@ def backtest_stock(args):
         return sym, [], {"read_error": 1}, str(e)
     for d in (d5, d1):
         d.sort_index(inplace=True)
+    # previous trading day's High / Low per day, from the FULL 5-min history (before any --from/--to cut)
+    daily = d5.groupby(d5.index.normalize()).agg(H=("High", "max"), L=("Low", "min"))
+    prev_map = {}
+    for i in range(1, len(daily)):
+        prev_map[daily.index[i].to_datetime64()] = (float(daily["H"].iloc[i - 1]), float(daily["L"].iloc[i - 1]))
     if cfg["from"]:
         d5, d1 = d5[d5.index.date >= cfg["from"]], d1[d1.index.date >= cfg["from"]]
     if cfg["to"]:
@@ -223,7 +270,7 @@ def backtest_stock(args):
             stats["no_5min_day"] = stats.get("no_5min_day", 0) + 1
             continue
         s5, e5 = b5[day]
-        trade, reason = simulate_day(_slice(a1, s1, e1), _slice(a5, s5, e5), cfg)
+        trade, reason = simulate_day(_slice(a1, s1, e1), _slice(a5, s5, e5), cfg, prev_map.get(day))
         stats[reason] = stats.get(reason, 0) + 1
         if trade:
             trade.update(symbol=sym, date=pd.Timestamp(day).date().isoformat())
@@ -234,14 +281,33 @@ def backtest_stock(args):
 # ─────────────────────────────────────────────
 # reporting
 # ─────────────────────────────────────────────
+_log_file = None
+
+
+def log(msg=""):
+    """Print to the screen AND write to backtest.log."""
+    print(msg)
+    if _log_file is not None:
+        _log_file.write(str(msg) + "\n")
+        _log_file.flush()
+
+
+def write_log_table(df, path, title):
+    """Write a DataFrame as a readable fixed-width text table (.log file)."""
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(f"{title}  ({len(df):,} rows)\n")
+        f.write("=" * 100 + "\n")
+        f.write(df.to_string(index=False) + "\n")
+
+
 def summarize(df, label):
     if df.empty:
-        print(f"{label}: no trades")
+        log(f"{label}: no trades")
         return
     wins, loss = df[df["pnl_rs"] > 0], df[df["pnl_rs"] <= 0]
     gp, gl = wins["pnl_rs"].sum(), -loss["pnl_rs"].sum()
     pf = gp / gl if gl > 0 else float("inf")
-    print(f"{label:<10} trades {len(df):>6} | win {len(wins) / len(df) * 100:5.1f}% | avg R {df['r_multiple'].mean():6.3f} | "
+    log(f"{label:<10} trades {len(df):>6} | win {len(wins) / len(df) * 100:5.1f}% | avg R {df['r_multiple'].mean():6.3f} | "
           f"avg ret {df['ret_pct'].mean():6.3f}% | PF {pf:5.2f} | net P&L {df['pnl_rs'].sum():>12,.0f}")
 
 
@@ -252,9 +318,9 @@ def max_drawdown(daily_pnl):
 
 def parse_args():
     p = argparse.ArgumentParser(description="Backtest: first 1-min candle + 50% retrace (SELL / BUY)")
-    p.add_argument("--dir-5min", required=True, help="folder with 5-min parquet files")
-    p.add_argument("--dir-1min", required=True, help="folder with 1-min (first 5 minutes) parquet files")
-    p.add_argument("--out", default="backtest_results", help="output folder")
+    p.add_argument("--dir-5min", default=DIR_5MIN, help="(optional) overrides DIR_5MIN set in the code")
+    p.add_argument("--dir-1min", default=DIR_1MIN, help="(optional) overrides DIR_1MIN set in the code")
+    p.add_argument("--out", default=OUT_DIR, help="(optional) overrides OUT_DIR set in the code")
     p.add_argument("--only", help="comma-separated symbols")
     p.add_argument("--limit", type=int, help="only the first N stocks")
     p.add_argument("--from", dest="from_date", help="YYYY-MM-DD")
@@ -266,16 +332,23 @@ def parse_args():
     p.add_argument("--capital", type=float, default=100000, help="capital per trade for quantity (0 = 1 share)")
     p.add_argument("--cost-pct", type=float, default=0.0, help="round-trip cost in percent of trade value (brokerage, STT, slippage)")
     p.add_argument("--same-bar-entry", action="store_true", help="take trades where the break and the retrace are in the same candle (optimistic)")
+    p.add_argument("--no-prev-day-filter", action="store_true", help="turn the previous-day High/Low filter off")
+    p.add_argument("--all-trades", action="store_true", help="take every stock's trade (turns ONE_TRADE_PER_DAY off)")
     p.add_argument("--workers", type=int, default=1, help="parallel processes")
     return p.parse_args()
 
 
 def main():
+    global _log_file
     a = parse_args()
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    _log_file = open(out / "backtest.log", "w", encoding="utf-8")
+    log(f"Backtest run: {datetime.now():%Y-%m-%d %H:%M:%S}")
     h, m = map(int, a.exit_time.split(":"))
     cfg = {
         "stop": a.stop, "stop_pct": a.stop_pct, "target_r": a.target_r, "exit_min": h * 60 + m,
-        "capital": a.capital, "cost_pct": a.cost_pct, "same_bar_entry": a.same_bar_entry,
+        "prev_day_filter": PREV_DAY_FILTER and not a.no_prev_day_filter, "capital": a.capital, "cost_pct": a.cost_pct, "same_bar_entry": a.same_bar_entry,
         "from": datetime.strptime(a.from_date, "%Y-%m-%d").date() if a.from_date else None,
         "to": datetime.strptime(a.to_date, "%Y-%m-%d").date() if a.to_date else None,
     }
@@ -290,8 +363,9 @@ def main():
         syms = [s for s in syms if s.upper() in want]
     if a.limit:
         syms = syms[: a.limit]
-    print(f"5-min files: {len(f5)} | 1-min files: {len(f1)} | in both: {len(set(f5) & set(f1))} | testing: {len(syms)}")
-    print(f"Stop: {cfg['stop']}{f' {a.stop_pct}%' if a.stop == 'pct' else ''} | target: {a.target_r}R | time exit {a.exit_time} | "
+    log(f"5-min files: {len(f5)} | 1-min files: {len(f1)} | in both: {len(set(f5) & set(f1))} | testing: {len(syms)}")
+    log(f"Previous-day filter: {'ON (BUY: first candle closes above prev day High, SELL: closes below prev day Low)' if cfg['prev_day_filter'] else 'OFF'}")
+    log(f"Stop: {cfg['stop']}{f' {a.stop_pct}%' if a.stop == 'pct' else ''} | target: {a.target_r}R | time exit {a.exit_time} | "
           f"capital/trade {a.capital:,.0f} | cost {a.cost_pct}% | same-bar entry: {a.same_bar_entry}")
 
     jobs = [(s, f5[s], f1[s], cfg) for s in syms]
@@ -308,57 +382,72 @@ def main():
         for k, v in stats.items():
             all_stats[k] = all_stats.get(k, 0) + v
         if n % 100 == 0:
-            print(f"  {n}/{len(jobs)} stocks done")
+            log(f"  {n}/{len(jobs)} stocks done")
 
-    out = Path(a.out)
-    out.mkdir(parents=True, exist_ok=True)
-    print("\n" + "=" * 100)
-    print("DAYS (stock-days) BY OUTCOME")
+    log("\n" + "=" * 100)
+    log("STOCK-DAYS BY OUTCOME (before the one-per-day pick)")
     for k, v in sorted(all_stats.items(), key=lambda kv: -kv[1]):
-        print(f"  {k:<22} {v:>8,}")
+        log(f"  {k:<22} {v:>8,}")
     if errors:
-        print(f"  files that could not be read: {len(errors)} (first: {errors[0]})")
+        log(f"  files that could not be read: {len(errors)} (first: {errors[0]})")
 
     if not all_trades:
-        print("\nNo trades.")
+        log("\nNo trades.")
         return
     df = pd.DataFrame(all_trades)
     cols = ["symbol", "date", "side", "entry_time", "entry", "stop", "target", "exit_time", "exit", "exit_reason",
-            "qty", "r_multiple", "ret_pct", "pnl_rs", "first_open", "first_high", "first_low", "level_50", "entry_candle_ambiguous"]
-    df = df[cols].sort_values(["date", "symbol"]).reset_index(drop=True)
-    df.to_csv(out / "trades.csv", index=False)
+            "qty", "r_multiple", "ret_pct", "pnl_rs", "first_volume", "first_open", "first_close", "prev_high", "prev_low", "first_high", "first_low", "level_50",
+            "entry_candle_ambiguous"]
+    # earliest entry first; ties (same candle) -> TIE_BREAK; then symbol name (so the result is repeatable)
+    if TIE_BREAK == "symbol":
+        df = df[cols].sort_values(["date", "entry_time", "symbol"]).reset_index(drop=True)
+    else:
+        df = df[cols].sort_values(["date", "entry_time", "first_volume", "symbol"], ascending=[True, True, False, True]).reset_index(drop=True)
+    write_log_table(df, out / "trades_all.log", "ALL CANDIDATE TRADES (before the one-per-day pick)")
+    n_candidates = len(df)
+    if ONE_TRADE_PER_DAY and not a.all_trades:
+        first_time = df.groupby("date")["entry_time"].transform("min")
+        tied = df[df["entry_time"] == first_time].groupby("date").size()
+        n_tied = int((tied > 1).sum())
+        df = df.drop_duplicates("date", keep="first").reset_index(drop=True)
+        log(f"\nOne trade per day: {n_candidates:,} candidate trades -> {len(df):,} taken (first stock to enter each day)")
+        if n_tied:
+            log(f"  {n_tied:,} day(s) had 2+ stocks entering in the same candle - the order inside a candle is unknown, "
+                f"so TIE_BREAK = '{TIE_BREAK}' decided those days.")
+    write_log_table(df, out / "trades.log", "TRADES TAKEN")
+    per_day = df.groupby("date").size()
+    log(f"Check: {len(df):,} trades on {len(per_day):,} days | most trades on any single day: {int(per_day.max())}"
+        + ("" if (ONE_TRADE_PER_DAY and not a.all_trades) else "  (one-per-day is OFF)"))
 
-    print("\n" + "=" * 100)
-    print("RESULTS")
+    log("\n" + "=" * 100)
+    log("RESULTS")
     summarize(df, "ALL")
     summarize(df[df["side"] == "SELL"], "SELL")
     summarize(df[df["side"] == "BUY"], "BUY")
-    print("\nBy exit reason:")
+    log("\nBy exit reason:")
     for reason, g in df.groupby("exit_reason"):
-        print(f"  {reason:<8} {len(g):>6} trades ({len(g) / len(df) * 100:4.1f}%) | avg R {g['r_multiple'].mean():6.3f} | P&L {g['pnl_rs'].sum():>12,.0f}")
+        log(f"  {reason:<8} {len(g):>6} trades ({len(g) / len(df) * 100:4.1f}%) | avg R {g['r_multiple'].mean():6.3f} | P&L {g['pnl_rs'].sum():>12,.0f}")
 
     daily = df.groupby("date")["pnl_rs"].sum()
     eq = pd.DataFrame({"pnl_rs": daily, "cum_pnl_rs": daily.cumsum()})
-    eq.to_csv(out / "equity_daily.csv")
-    print(f"\nTrading days: {len(daily)} | avg trades/day: {len(df) / len(daily):.1f} | "
+    write_log_table(eq.round(2).reset_index(), out / "equity_daily.log", "DAILY NET P&L")
+    log(f"\nTrading days: {len(daily)} | avg trades/day: {len(df) / len(daily):.1f} | "
           f"best day {daily.max():,.0f} | worst day {daily.min():,.0f} | max drawdown {max_drawdown(daily):,.0f}")
 
     ps = df.groupby("symbol").agg(trades=("pnl_rs", "size"), win_pct=("pnl_rs", lambda s: (s > 0).mean() * 100),
                                   avg_r=("r_multiple", "mean"), net_pnl=("pnl_rs", "sum")).sort_values("net_pnl", ascending=False)
-    ps.round(2).to_csv(out / "per_stock.csv")
+    write_log_table(ps.round(2).reset_index(), out / "per_stock.log", "SUMMARY PER STOCK")
 
     amb = int(df["entry_candle_ambiguous"].sum())
     if amb:
-        print(f"\nNote: {amb} trade(s) came from candles where the break and the retrace happened in the same candle "
+        log(f"\nNote: {amb} trade(s) came from candles where the break and the retrace happened in the same candle "
               f"(only present because of --same-bar-entry).")
     skipped = all_stats.get("ambiguous_skipped", 0)
     if skipped:
-        print(f"Note: {skipped:,} stock-days were skipped as ambiguous (break + retrace in one candle, no later touch). "
+        log(f"Note: {skipped:,} stock-days were skipped as ambiguous (break + retrace in one candle, no later touch). "
               f"Compare with --same-bar-entry to see how much it matters.")
-    print(f"\nSaved: {out / 'trades.csv'}, {out / 'per_stock.csv'}, {out / 'equity_daily.csv'}")
+    log(f"\nLog files saved in {out}: backtest.log, trades.log, trades_all.log, per_stock.log, equity_daily.log")
 
 
 if __name__ == "__main__":
     main()
-
-# python backtest_first_candle.py
